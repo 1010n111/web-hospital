@@ -9,7 +9,7 @@ Vue 2 + Vue CLI 4 admin frontend for an internet hospital management system, der
 
 ## STRUCTURE
 ```
-G:/hospital-web-rzzy/
+G:/hospital-web-admin/
 ├── src/main.js              # Vue bootstrap, global methods/components/plugins
 ├── src/permission.js        # route guard, token and dynamic route loading
 ├── src/router/index.js      # constant routes; backend routers loaded via store
