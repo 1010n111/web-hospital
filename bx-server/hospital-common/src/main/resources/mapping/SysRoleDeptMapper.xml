@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.SysRoleDeptMapper">
+<mapper namespace="com.hospital.server.mapper.SysRoleDeptMapper">
 
-    <resultMap type="com.xinhis.hospital.model.SysRoleDept" id="SysRoleDeptResult">
+    <resultMap type="com.hospital.server.model.SysRoleDept" id="SysRoleDeptResult">
         <result property="roleId" column="role_id"/>
         <result property="deptId" column="dept_id"/>
     </resultMap>

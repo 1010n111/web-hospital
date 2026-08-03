@@ -32,8 +32,8 @@
 
 ## Mapper Scan
 
-- Admin scans `com.xinhis.hospital` broadly for mappers.
-- App scans only `com.xinhis.hospital.mapper`.
+- Admin scans `com.hospital.server` broadly for mappers.
+- App scans only `com.hospital.server.mapper`.
 - Placing mapper interfaces outside the common mapper package can affect admin differently from app.
 
 ## Profiles And Tests

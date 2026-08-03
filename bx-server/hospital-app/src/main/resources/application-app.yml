@@ -28,12 +28,12 @@ mybatis-plus:
         log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
         call-setters-on-nulls: true
     mapper-locations: classpath:mapping/*Mapper.xml
-    type-aliases-package: com.xinhis.hospital.model
+    type-aliases-package: com.hospital.server.model
 
 sensitive:
     depth: true
     enable: true
-    packages: com.xinhis.hospital.model,com.xinhis.hospital.vo.app
+    packages: com.hospital.server.model,com.hospital.server.vo.app
 server:
     port: 9091
 spring:
@@ -63,19 +63,19 @@ token:
     header: ''
 
 weixin:
-    mp: # 微信小程序配置
+    mp: # 微信公众号/H5网页配置
         appid: YOUR_MP_APPID
         secret: YOUR_MP_SECRET
         signin:
             callback:
-                domain: https://your-domain.com
+                domain: https://your-domain.com/
                 success: https://your-domain.com/#/
-    pay: # 微信商户配置
+    pay: # 微信支付APIv2商户配置
         callbackDomain: https://your-domain.com
         mchCertFile: /certs/apiclient_cert.p12
         mchid: YOUR_MCH_ID
         mchkey: YOUR_MCH_KEY
-    weapp: # 微信商户配置
+    weapp: # 微信小程序配置
         appid: YOUR_WEAPP_APPID
         secretkey: YOUR_WEAPP_SECRETKEY
 feign:

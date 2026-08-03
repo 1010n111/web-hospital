@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.ScheduleInfoMapper">
-    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleInfo">
+<mapper namespace="com.hospital.server.mapper.ScheduleInfoMapper">
+    <resultMap id="BaseResultMap" type="com.hospital.server.model.ScheduleInfo">
         <!--@mbg.generated-->
         <!--@Table t_schedule_info-->
         <id column="id" jdbcType="INTEGER" property="id"/>
@@ -28,7 +28,7 @@
         <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
     </resultMap>
 
-    <select id="selectWithDoctorDetail" resultType="com.xinhis.hospital.vo.app.DoctorControllerVO$ScheduleInfoVO">
+    <select id="selectWithDoctorDetail" resultType="com.hospital.server.vo.app.DoctorControllerVO$ScheduleInfoVO">
         SELECT *
         FROM t_schedule_info
         WHERE doctor_id = #{doctorId,jdbcType=INTEGER}
@@ -63,7 +63,7 @@
         where a.id = #{id} and a.remain_num=#{currentRemainNum}
     </update>
 
-    <select id="selectScheduleDoctorList" resultType="com.xinhis.hospital.model.Doctor">
+    <select id="selectScheduleDoctorList" resultType="com.hospital.server.model.Doctor">
         SELECT d.*,sd.remain_num,sd.begin_time schedule_begin_time ,
                sd.end_time schedule_end_time,sd.id schedule_detail_id from
                   t_schedule_detail sd

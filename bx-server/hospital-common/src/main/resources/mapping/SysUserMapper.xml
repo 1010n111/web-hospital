@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.SysUserMapper">
+<mapper namespace="com.hospital.server.mapper.SysUserMapper">
 
-    <resultMap type="com.xinhis.hospital.model.SysUser" id="SysUserResult">
+    <resultMap type="com.hospital.server.model.SysUser" id="SysUserResult">
         <id property="userId" column="user_id"/>
         <result property="deptId" column="dept_id"/>
         <result property="userName" column="user_name"/>
@@ -23,11 +23,11 @@
         <result property="updateBy" column="update_by"/>
         <result property="updateTime" column="update_time"/>
         <result property="remark" column="remark"/>
-        <association property="dept" column="dept_id" javaType="com.xinhis.hospital.model.SysDept" resultMap="deptResult"/>
+        <association property="dept" column="dept_id" javaType="com.hospital.server.model.SysDept" resultMap="deptResult"/>
         <collection property="roles" javaType="java.util.List" resultMap="RoleResult"/>
     </resultMap>
 
-    <resultMap id="deptResult" type="com.xinhis.hospital.model.SysDept">
+    <resultMap id="deptResult" type="com.hospital.server.model.SysDept">
         <id property="deptId" column="dept_id"/>
         <result property="parentId" column="parent_id"/>
         <result property="deptName" column="dept_name"/>
@@ -36,7 +36,7 @@
         <result property="status" column="dept_status"/>
     </resultMap>
 
-    <resultMap id="RoleResult" type="com.xinhis.hospital.model.SysRole">
+    <resultMap id="RoleResult" type="com.hospital.server.model.SysRole">
         <id property="roleId" column="role_id"/>
         <result property="roleName" column="role_name"/>
         <result property="roleKey" column="role_key"/>
@@ -80,7 +80,7 @@
                  left join sys_role r on r.role_id = ur.role_id
     </sql>
 
-    <select id="selectPageUserList" parameterType="com.xinhis.hospital.model.SysUser" resultMap="SysUserResult">
+    <select id="selectPageUserList" parameterType="com.hospital.server.model.SysUser" resultMap="SysUserResult">
         select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.password, u.sex,
         u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from
         sys_user u
@@ -109,7 +109,7 @@
         ${user.params.dataScope}
     </select>
 
-    <select id="selectUserList" parameterType="com.xinhis.hospital.model.SysUser" resultMap="SysUserResult">
+    <select id="selectUserList" parameterType="com.hospital.server.model.SysUser" resultMap="SysUserResult">
         select u.user_id, u.dept_id, u.nick_name, u.user_name, u.email, u.avatar, u.phonenumber, u.password, u.sex,
         u.status, u.del_flag, u.login_ip, u.login_date, u.create_by, u.create_time, u.remark, d.dept_name, d.leader from
         sys_user u

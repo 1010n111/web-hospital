@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.RegisterRecordMapper">
-    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.RegisterRecord">
+<mapper namespace="com.hospital.server.mapper.RegisterRecordMapper">
+    <resultMap id="BaseResultMap" type="com.hospital.server.model.RegisterRecord">
         <!--@mbg.generated-->
         <!--@Table t_register_record-->
         <id column="id" jdbcType="INTEGER" property="id"/>
@@ -60,7 +60,7 @@
         WHERE id = #{id,jdbcType=INTEGER}
     </update>
 
-    <select id="selectByList" resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$ListItem">
+    <select id="selectByList" resultType="com.hospital.server.vo.app.RegisterRecordControllerVO$ListItem">
         SELECT rr.*,
         p.name as patientName,
         p.mobile as patientMobile
@@ -82,7 +82,7 @@
         order by rr.id desc
     </select>
 
-    <select id="selectDetailById" resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$DetailRes">
+    <select id="selectDetailById" resultType="com.hospital.server.vo.app.RegisterRecordControllerVO$DetailRes">
         SELECT rr.*,
                p.name   as patientName,
                p.mobile as patientMobile,d.image_url doctorAvatar
@@ -125,7 +125,7 @@
     </select>
 
     <select id="selectDetailByHisRegisterRecordId"
-            resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$DetailRes">
+            resultType="com.hospital.server.vo.app.RegisterRecordControllerVO$DetailRes">
         SELECT rr.*,
             p.name   AS patientName,
             p.mobile AS patientMobile

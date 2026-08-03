@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.DepartmentMapper">
-  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.Department">
+<mapper namespace="com.hospital.server.mapper.DepartmentMapper">
+  <resultMap id="BaseResultMap" type="com.hospital.server.model.Department">
     <!--@mbg.generated-->
     <!--@Table t_department-->
     <id column="id" jdbcType="INTEGER" property="id" />

@@ -125,9 +125,9 @@ git commit -m "db: add pay record backup table"
 Create `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java` with this content:
 
 ```java
-package com.xinhis.hospital.service.weapp;
+package com.hospital.server.service.weapp;
 
-import com.xinhis.hospital.mapper.PayRecordMapper;
+import com.hospital.server.mapper.PayRecordMapper;
 import org.junit.Test;
 
 import java.time.Clock;
@@ -293,9 +293,9 @@ Expected: one Java method declaration and one XML statement id with the exact sa
 Create `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java` with this content:
 
 ```java
-package com.xinhis.hospital.service.weapp;
+package com.hospital.server.service.weapp;
 
-import com.xinhis.hospital.mapper.PayRecordMapper;
+import com.hospital.server.mapper.PayRecordMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -357,9 +357,9 @@ Expected: PASS.
 Create `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java` with this content:
 
 ```java
-package com.xinhis.hospital.task;
+package com.hospital.server.task;
 
-import com.xinhis.hospital.service.weapp.PayRecordBackupService;
+import com.hospital.server.service.weapp.PayRecordBackupService;
 import org.junit.Test;
 
 import static org.mockito.Mockito.mock;
@@ -415,9 +415,9 @@ Expected: FAIL because `PayRecordBackupTask` does not exist yet.
 Create `hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java` with this content:
 
 ```java
-package com.xinhis.hospital.task;
+package com.hospital.server.task;
 
-import com.xinhis.hospital.service.weapp.PayRecordBackupService;
+import com.hospital.server.service.weapp.PayRecordBackupService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;

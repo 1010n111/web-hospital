@@ -28,7 +28,7 @@
 ## Persistence And Tests
 
 - Mapper XML is loaded from `classpath:mapping/*Mapper.xml`; when changing mapper interfaces or models, update XML under `hospital-common/src/main/resources/mapping` in the same change.
-- Admin mapper scan is broad (`com.xinhis.hospital`); app mapper scan is narrower (`com.xinhis.hospital.mapper`). Package placement can affect services differently.
+- Admin mapper scan is broad (`com.hospital.server`); app mapper scan is narrower (`com.hospital.server.mapper`). Package placement can affect services differently.
 - Existing tests under `hospital-admin/src/test` and `hospital-app/src/test` are a mix of Mockito-style unit tests and Spring context/integration tests. Integration tests may call real DB/Redis/HIS/payment flows.
 - Root surefire config skips tests by default, and `hospital-admin` also sets `skipTests`; do not assume `package` ran tests.
 - `hospital-common` has no module-local `src/test` directory; validate shared mapper/model/config changes through consuming modules.

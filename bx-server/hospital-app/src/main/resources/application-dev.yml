@@ -28,12 +28,12 @@ mybatis-plus:
         log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
         call-setters-on-nulls: true
     mapper-locations: classpath:mapping/*Mapper.xml
-    type-aliases-package: com.xinhis.hospital.model
+    type-aliases-package: com.hospital.server.model
 
 sensitive:
     depth: true
     enable: true
-    packages: com.xinhis.hospital.model,com.xinhis.hospital.vo.app
+    packages: com.hospital.server.model,com.hospital.server.vo.app
 server:
     port: 9091
 spring:

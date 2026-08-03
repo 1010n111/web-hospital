@@ -1,0 +1,14 @@
+package com.hospital.server.vo;
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Data
+public class ReqHisSurveyVo implements Serializable {
+    private String cardNo;
+    private String beginDate;
+    private String endDate;
+    private int patientFrom;
+
+}

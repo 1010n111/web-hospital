@@ -2,9 +2,9 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.SysMenuMapper">
+<mapper namespace="com.hospital.server.mapper.SysMenuMapper">
 
-    <resultMap type="com.xinhis.hospital.model.SysMenu" id="SysMenuResult">
+    <resultMap type="com.hospital.server.model.SysMenu" id="SysMenuResult">
         <id property="menuId" column="menu_id"/>
         <result property="menuName" column="menu_name"/>
         <result property="parentName" column="parent_name"/>
@@ -66,7 +66,7 @@
         order by m.parent_id, m.order_num
     </select>
 
-    <select id="selectMenuListByUserId" parameterType="com.xinhis.hospital.model.SysMenu" resultMap="SysMenuResult">
+    <select id="selectMenuListByUserId" parameterType="com.hospital.server.model.SysMenu" resultMap="SysMenuResult">
         select distinct m.menu_id, m.parent_id, m.menu_name, m.path, m.component, m.visible, m.status,
         ifnull(m.perms,'') as perms, m.is_frame, m.is_cache, m.menu_type, m.icon, m.order_num, m.create_time
         from sys_menu m

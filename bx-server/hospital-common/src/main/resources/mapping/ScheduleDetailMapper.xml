@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.xinhis.hospital.mapper.ScheduleDetailMapper">
-    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleDetail">
+<mapper namespace="com.hospital.server.mapper.ScheduleDetailMapper">
+    <resultMap id="BaseResultMap" type="com.hospital.server.model.ScheduleDetail">
         <!--@mbg.generated-->
         <!--@Table t_schedule_detail-->
         <id column="id" jdbcType="INTEGER" property="id"/>
@@ -25,7 +25,7 @@
         `status`,uniqueidentifier, create_by, create_time, update_by, update_time
     </sql>
 
-    <select id="selectWithDoctorDetail" resultType="com.xinhis.hospital.vo.app.DoctorControllerVO$ScheduleDetailVO">
+    <select id="selectWithDoctorDetail" resultType="com.hospital.server.vo.app.DoctorControllerVO$ScheduleDetailVO">
         SELECT tsd.*
         FROM t_schedule_info tsi
                      LEFT JOIN t_schedule_detail tsd ON (tsi.id = tsd.schedule_id)
