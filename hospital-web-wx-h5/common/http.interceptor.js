@@ -7,29 +7,14 @@ const install = (Vue, vm) => {
 	} = setting;
 	let apiUrl = "";
 	if (process.env.NODE_ENV === 'development') {
-		// apiUrl = 'http://rz.zhihis.net/service';
-		// 中医院正式当测试用
-		// apiUrl = 'https://wx.rzszyy.cn:5443'
-		// 新河县中医院
-		// apiUrl = 'http://wx.xtxhxzyyy.com/service';
-		// 汝州妇幼保健院
-		// apiUrl = 'http://wx.rzsfybjy.com';
 		apiUrl = requestApiUrl;
 	} else {
-		//本溪六院
-		// apiUrl = 'http://wx.lnbxly.com/service';
-		// 中医院
-		// apiUrl = 'https://wx.rzszyy.cn:5443';
-		// 新河县中医院
-		// apiUrl = 'http://wx.xtxhxzyyy.com/service';
-		// 汝州妇幼保健院
-		// apiUrl = 'http://wx.rzsfybjy.com';
 		apiUrl = requestApiUrl;
 	}
 
 	Vue.prototype.$u.http.setConfig({
-		// baseUrl: 'https://app.hospital.yirgacheffe.cn',
-		// baseUrl: 'http://rz.zhihis.net/service',
+		// baseUrl: 'https://example.com',
+		// baseUrl: 'http://example.com',
 		baseUrl: apiUrl,
 		timeout: 30000,
 		// 如果将此值设置为true，拦截回调中将会返回服务端返回的所有数据response，而不是response.data

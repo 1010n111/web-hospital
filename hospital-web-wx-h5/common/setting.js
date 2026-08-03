@@ -3,7 +3,7 @@ const projectSetting = {
 	tokenZYY: '',
 	tokenFYBJ: '',
 	tokenXHZYY: '',
-	// 医院标识类型，（汝州妇幼保健院：1，其他： 0）
+	// 医院标识类型，（示例医院：1，其他： 0）
 	hospitalFlag: 0,
 	// 首页上部菜单显示控制，打包前按医院需要调整
 	homeTopMenus: {
