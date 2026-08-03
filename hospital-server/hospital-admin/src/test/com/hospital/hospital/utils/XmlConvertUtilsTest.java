@@ -89,7 +89,7 @@ class XmlConvertUtilsTest {
                 "\t\t\"REGIONNO\": \"\",\n" +
                 "\t\t\"DORMITORYNO\": \"\",\n" +
                 "\t\t\"ISSUEDATE\": \"2022/5/27 9:28:05\",\n" +
-                "\t\t\"ISSUERNAME\": \"汝州市影像中心\",\n" +
+                "\t\t\"ISSUERNAME\": \"示例影像中心\",\n" +
                 "\t\t\"ISSUEHOSPITALCODE\": \"1001\",\n" +
                 "\t\t\"EYESEE\": \"\",\n" +
                 "\t\t\"RESULT\": \"\",\n" +

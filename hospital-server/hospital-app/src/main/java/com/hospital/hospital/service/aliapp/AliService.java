@@ -130,8 +130,8 @@ public class AliService {
         item_order_list.add(item_order);
         jSONObject.put("item_order_list", item_order_list);
         JSONObject ext_info = new JSONObject();
-        ext_info.put("hospital", "辽阳市中医院");
-        ext_info.put("hospital_register_id", "46450464521100211A2101");
+        ext_info.put("hospital", "示例中医院");
+        ext_info.put("hospital_register_id", "HOSPITAL_REGISTER_ID");
         ext_info.put("department", registerRecord.getDeptName());
         ext_info.put("dept_loc", "1号楼3层门诊6区");
         Patient patient = this.patientService.getById(registerRecord.getPatientId());
@@ -173,7 +173,7 @@ public class AliService {
                 dto.setDepartment_type("一级科室");
                 String url = StrUtil.format("alipays://platformapi/startapp?appId={}&page={}", this.alipayConfiguration.getAppid(), URLUtil.encode("pages/hospital/doctorSelect/doctorSelect?departmentId=" + dept.getId().toString()));
                 dto.setDepartment_url(url);
-                dto.setHospital_name("辽阳市中医院");
+                dto.setHospital_name("示例中医院");
                 departmentDTOS.add(dto);
             }
         }

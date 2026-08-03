@@ -34,7 +34,7 @@ import java.util.*;
 @Service
 public class TestCovid19Service extends ServiceImpl<CovidTestRecordMapper, CovidTestRecord> {
     private static final Logger log = LoggerFactory.getLogger(TestCovid19Service.class);
-    private static final String hospitalName = "汝州市中医院";
+    private static final String hospitalName = "示例中医院";
     private static final String ONE_TEST_ITEM_NAME = "新型冠状病毒核酸检测（标本单采）";
     private static final String MATERIAL_ITEM_NAME = "新型冠状病毒2019-ncov核酸检测试剂盒";
     private static final String KangYuanBox = "新型冠状病毒（2019-nCov）抗原检测试剂盒";

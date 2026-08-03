@@ -163,7 +163,7 @@ public class MessageService extends ServiceImpl<MessageMapper, Message> {
                     String visitDate = DateUtil.format(registerRecord.getVisitDate(), "yyyy-MM-dd");
                     DateUtil.format(registerRecord.getBeginTime(), "HH:mm");
                     DateUtil.format(registerRecord.getEndTime(), "HH:mm");
-                    templateMessage.addData(new WxMpTemplateData("phrase1", registerRecord.getPatientName())).addData(new WxMpTemplateData("thing6", "大连渤海医院")).addData(new WxMpTemplateData("thing3", registerRecord.getDeptName())).addData(new WxMpTemplateData("phrase4", registerRecord.getDoctorName())).addData(new WxMpTemplateData("time5", visitDate));
+                    templateMessage.addData(new WxMpTemplateData("phrase1", registerRecord.getPatientName())).addData(new WxMpTemplateData("thing6", "示例医院")).addData(new WxMpTemplateData("thing3", registerRecord.getDeptName())).addData(new WxMpTemplateData("phrase4", registerRecord.getDoctorName())).addData(new WxMpTemplateData("time5", visitDate));
                     String s = null;
                     try {
                         s = this.wxMpService.getTemplateMsgService().sendTemplateMsg(templateMessage);
