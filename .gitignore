@@ -1,2 +1,38 @@
-/.reasonix
-/reasonix.toml
+# Dependencies
+node_modules/
+target/
+
+# Build outputs
+dist/
+build/
+unpackage/dist/
+/output/
+
+# IDE
+.idea/
+.vscode/
+.hbuilderx/
+*.iml
+
+# Java
+.factorypath
+.learnings/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tooling
+.codegraph/
+.omo/
+.reasonix/
+reasonix.toml
+
+# Logs
+*.log
+*.tmp
