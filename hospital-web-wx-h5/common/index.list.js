@@ -182,14 +182,6 @@ module.exports = {
 			]
 		},
 		{
-			"letter": "I",
-			"data": [{
-				"name": "ice",
-				"mobile": "13800000000",
-				"keyword": "佳木斯JIAMUSI13800000000"
-			}]
-		},
-		{
 			"letter": "J",
 			"data": [{
 					"name": "佳木斯",
@@ -576,9 +568,9 @@ module.exports = {
 		{
 			"letter": "#",
 			"data": [{
-				"name": "其他.",
+				"name": "其他",
 				"mobile": "13800000000",
-				"keyword": "echo13800000000"
+				"keyword": "其他QITA13800000000"
 			}]
 		}
 	]
