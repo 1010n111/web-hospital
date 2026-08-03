@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.OutpatientRecordMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.OutpatientRecord">
+        <!--@mbg.generated-->
+        <!--@Table t_outpatient_record-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="patient_id" jdbcType="INTEGER" property="patientId"/>
+        <result column="order_id" jdbcType="VARCHAR" property="orderId"/>
+        <result column="out_trade_no" jdbcType="VARCHAR" property="outTradeNo"/>
+        <result column="his_register_id" jdbcType="VARCHAR" property="hisRegisterId"/>
+        <result column="his_patient_mz_no" jdbcType="VARCHAR" property="hisPatientMzNo"/>
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+        <result column="doctor_name" jdbcType="VARCHAR" property="doctorName"/>
+        <result column="fee_fill_date" jdbcType="TIMESTAMP" property="feeFillDate"/>
+        <result column="fee_bill_ids" jdbcType="VARCHAR" property="feeBillIds"/>
+        <result column="pay_model" jdbcType="TINYINT" property="payModel"/>
+        <result column="pay_amount" jdbcType="DECIMAL" property="payAmount"/>
+        <result column="pay_time" jdbcType="TIMESTAMP" property="payTime"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="sync_status" jdbcType="TINYINT" property="syncStatus"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, user_id, patient_id, order_id, out_trade_no, his_register_id, dept_name, doctor_name,
+        fee_fill_date, fee_bill_ids, pay_model, pay_amount, pay_time, `status`, sync_status,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <select id="selectByFeeBillIds" resultMap="BaseResultMap">
+        SELECT * FROM t_outpatient_record
+        WHERE fee_bill_ids IN
+        <foreach collection="feeBillIds" open="(" separator="," item="id" close=")">#{id,jdbcType=VARCHAR}</foreach>
+    </select>
+
+    <select id="selectByFeeBillId" resultMap="BaseResultMap">
+    SELECT * FROM t_outpatient_record WHERE his_register_id = #{registerId,jdbcType=VARCHAR} AND patient_id = #{patientId,jdbcType=INTEGER}
+    AND fee_bill_ids = #{feeBillIds,jdbcType=VARCHAR} AND user_id = #{userId,jdbcType=INTEGER}
+  </select>
+
+    <update id="updateOutTradeNoById">
+    UPDATE t_outpatient_record set out_trade_no = #{outTradeNo,jdbcType=VARCHAR} WHERE id = #{id,jdbcType=INTEGER}
+  </update>
+
+    <update id="updateToPaymentSucceed">
+    UPDATE t_outpatient_record set status = 1 WHERE id = #{id,jdbcType=INTEGER}
+  </update>
+    <select id="selectByOutTradeNo" resultMap="BaseResultMap">
+      select * from t_outpatient_record a where a.out_trade_no = #{outTradeNo} limit 1
+    </select>
+
+    <select id="selectListByOutTradeNo" resultMap="BaseResultMap">
+      select * from t_outpatient_record a where a.out_trade_no = #{outTradeNo} and status=1
+    </select>
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        select * from t_outpatient_record a where a.order_id = #{orderId} ORDER BY update_time DESC limit 1
+    </select>
+
+    <select id="selectByPatient" resultMap="BaseResultMap">
+        SELECT * FROM t_outpatient_record WHERE patient_id = #{patientId,jdbcType=INTEGER}
+        <if test="status != null">
+            AND status = #{status,jdbcType=INTEGER}
+        </if>
+        <if test="hisRegisterId != null and hisRegisterId != ''">
+            AND his_register_id = #{hisRegisterId,jdbcType=VARCHAR}
+        </if>
+    </select>
+
+    <select id="selectByPatientByBillIds" resultMap="BaseResultMap">
+        SELECT * FROM t_outpatient_record WHERE fee_bill_id in
+        <foreach collection="feeBillIds" item="id" index="index" open="(" close=")" separator=",">
+            #{id,jdbcType=VARCHAR}
+        </foreach>
+        and status = 0
+    </select>
+</mapper>

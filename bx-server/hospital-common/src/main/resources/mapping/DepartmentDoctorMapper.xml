@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.DepartmentDoctorMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.DepartmentDoctor">
+    <!--@mbg.generated-->
+    <!--@Table t_department-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="his_dept_id" jdbcType="VARCHAR" property="hisDeptId" />
+    <result column="his_doctor_id" jdbcType="VARCHAR" property="hisDoctorId" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, his_dept_id, dept_name, dept_type, code, image_url, telephone, `position`, introduction, 
+    `status`, special, iseq, parent_id, create_by, create_time, update_by, update_time
+  </sql>
+
+</mapper>

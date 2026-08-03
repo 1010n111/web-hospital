@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.InpatientInfoMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.InpatientInfo">
+    <!--@mbg.generated-->
+    <!--@Table t_inpatient_info-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="user_id" jdbcType="INTEGER" property="userId" />
+    <result column="patient_id" jdbcType="INTEGER" property="patientId" />
+    <result column="zy_register_id" jdbcType="VARCHAR" property="zyRegisterId" />
+    <result column="admissio_num" jdbcType="VARCHAR" property="admissioNum" />
+    <result column="ward_group" jdbcType="VARCHAR" property="wardGroup" />
+    <result column="dept_name" jdbcType="VARCHAR" property="deptName" />
+    <result column="zy_state" jdbcType="TINYINT" property="zyState" />
+    <result column="in_date" jdbcType="TIMESTAMP" property="inDate" />
+    <result column="bed_no" jdbcType="VARCHAR" property="bedNo" />
+    <result column="balance" jdbcType="DECIMAL" property="balance" />
+    <result column="total_fee" jdbcType="DECIMAL" property="totalFee" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, user_id, patient_id, zy_register_id, admissio_num, ward_group, dept_name, zy_state, 
+    in_date, bed_no, balance, total_fee, create_by, create_time, update_by, update_time
+  </sql>
+
+  <select id="selectByZyRegisterIdAndadmissionNum" resultMap="BaseResultMap">
+    SELECT * FROM t_inpatient_info WHERE patient_id = #{patientId,jdbcType=INTEGER}
+    AND zy_register_id = #{zyRegisterId,jdbcType=VARCHAR}
+    AND admissio_num = #{admissionNum,jdbcType=VARCHAR}
+    LIMIT 1
+  </select>
+</mapper>

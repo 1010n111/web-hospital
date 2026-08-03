@@ -1,0 +1,95 @@
+alipay: #支付宝相关配置
+    mini:
+        alipayPublicKey: YOUR_ALIPAY_PUBLIC_KEY
+        appid: YOUR_ALIPAY_APPID
+        gateway: https://openapi.alipay.com/gateway.do
+        medical:
+            pay:
+                orgAppId: YOUR_ORG_APP_ID
+                orgChnlCrtfCode: YOUR_ORG_CHNL_CRTF_CODE
+                orgCode: YOUR_ORG_CODE
+                orgName: YOUR_ORG_NAME
+                paymentCityCode: YOUR_PAYMENT_CITY_CODE
+        pId: YOUR_PID
+        pay:
+            callbackDomain: https://your-domain.com
+        privateKey: YOUR_PRIVATE_KEY
+        tenantAppId: YOUR_TENANT_APP_ID
+file:
+    uploadPath: /data/upload
+    dcmDomain: https://your-domain.com
+    imageDomain: https://your-domain.com
+his:
+    createUserID: YOUR_CREATE_USER_ID
+    url: http://HIS_SERVER_URL/HIS
+mybatis-plus:
+    configuration:
+        map-underscore-to-camel-case: true
+        log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+        call-setters-on-nulls: true
+    mapper-locations: classpath:mapping/*Mapper.xml
+    type-aliases-package: com.xinhis.hospital.model
+
+sensitive:
+    depth: true
+    enable: true
+    packages: com.xinhis.hospital.model,com.xinhis.hospital.vo.app
+server:
+    port: 9091
+spring:
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        hikari:
+            connection-test-query: SELECT 1
+            connection-timeout: 60000
+            idle-timeout: 500000
+            max-lifetime: 540000
+            maximum-pool-size: 20
+            minimum-idle: 5
+        type: com.zaxxer.hikari.HikariDataSource
+        url: jdbc:mysql://DB_HOST:3306/db_name?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8&autoReconnect=true
+        username: root
+        password: YOUR_DB_PASSWORD
+    jackson:
+        date-format: yyyy-MM-dd HH:mm:ss
+        time-zone: GMT+8
+    redis:
+        host: 127.0.0.1
+        password:
+        port: 6379
+        database: 1
+
+token:
+    header: ''
+
+weixin:
+    mp: # 微信小程序配置
+        appid: YOUR_MP_APPID
+        secret: YOUR_MP_SECRET
+        signin:
+            callback:
+                domain: https://your-domain.com
+                success: https://your-domain.com/#/
+    pay: # 微信商户配置
+        callbackDomain: https://your-domain.com
+        mchCertFile: /certs/apiclient_cert.p12
+        mchid: YOUR_MCH_ID
+        mchkey: YOUR_MCH_KEY
+    weapp: # 微信商户配置
+        appid: YOUR_WEAPP_APPID
+        secretkey: YOUR_WEAPP_SECRETKEY
+feign:
+    circuitbreaker:
+        enabled: true
+
+schedule-days: 14
+
+api:
+    url: https://api.deepseek.com/v1/chat/completions
+    key: YOUR_DEEPSEEK_API_KEY
+    model: deepseek-chat
+    system-role: 你是医院的AI问诊助手
+    open-completions: true
+    completions-size: 2
+question:
+    message: 请根据提供的医院检查结果，按以下要求生成分析报告

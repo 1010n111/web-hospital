@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.InpatientRecordMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.InpatientRecord">
+        <!--@mbg.generated-->
+        <!--@Table t_inpatient_record-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="VARCHAR" property="userId"/>
+        <result column="patient_id" jdbcType="VARCHAR" property="patientId"/>
+        <result column="zy_register_id" jdbcType="VARCHAR" property="zyRegisterId"/>
+        <result column="admissio_num" jdbcType="VARCHAR" property="admissioNum"/>
+        <result column="order_id" jdbcType="VARCHAR" property="orderId"/>
+        <result column="out_trade_no" jdbcType="VARCHAR" property="outTradeNo"/>
+        <result column="pay_model" jdbcType="TINYINT" property="payModel"/>
+        <result column="pay_amount" jdbcType="DECIMAL" property="payAmount"/>
+        <result column="pay_time" jdbcType="TIMESTAMP" property="payTime"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="sync_status" jdbcType="TINYINT" property="syncStatus"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <select id="updateToPaymentSucceed" resultType="int">
+      UPDATE t_inpatient_record SET status = 1, pay_time = now() WHERE id = #{id,jdbcType=INTEGER}
+  </select>
+
+    <update id="updateOutTradeNo">
+      UPDATE t_inpatient_record SET out_trade_no = #{outTradeNo,jdbcType=VARCHAR} WHERE id = #{id,jdbcType=INTEGER}
+  </update>
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+    select * from t_inpatient_record a where a.order_id = #{orderId} limit 1
+  </select>
+
+
+</mapper>

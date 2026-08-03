@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.PatientMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.Patient">
+        <!--@mbg.generated-->
+        <!--@Table t_patient-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="name" jdbcType="VARCHAR" property="name"/>
+        <result column="card_type" jdbcType="TINYINT" property="cardType"/>
+        <result column="card_no" jdbcType="VARCHAR" property="cardNo"/>
+        <result column="mobile" jdbcType="VARCHAR" property="mobile"/>
+        <result column="marital_status" jdbcType="TINYINT" property="maritalStatus"/>
+        <result column="sex" jdbcType="TINYINT" property="sex"/>
+        <result column="email" jdbcType="VARCHAR" property="email"/>
+        <result column="address" jdbcType="VARCHAR" property="address"/>
+        <result column="is_default" jdbcType="TINYINT" property="isDefault"/>
+        <result column="is_delete" jdbcType="TINYINT" property="isDelete"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, user_id, `name`, card_type, card_no, mobile, marital_status, sex, email, address,
+        is_default, is_delete, create_by, create_time, update_by, update_time
+    </sql>
+
+    <select id="selectDefault" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_patient
+        WHERE user_id = #{userId,jdbcType=INTEGER}
+          AND is_delete = 0
+          AND is_default = 1
+        LIMIT 1
+    </select>
+
+    <select id="selectAllPatient" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_patient
+        WHERE user_id = #{userId,jdbcType=INTEGER}
+          AND is_delete = 0 order by name asc
+    </select>
+
+    <select id="selectPatientPage" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_patient
+        WHERE user_id = #{userId,jdbcType=INTEGER}
+          AND is_delete = 0 order by name asc
+    </select>
+
+    <select id="getPatientList" resultType="java.util.Map">
+        select a.id
+             , b.nickname
+             , a.user_id        userId
+             , a.name
+             , a.card_type      cardType
+             , a.card_no        cardNo
+             , a.mobile
+             , a.marital_status maritalStatus
+             , a.sex
+             , a.email
+             , a.address
+             , a.is_default     isDefault
+             , a.is_delete      isDelete
+
+        from t_patient a
+                     inner join t_user b on a.user_id = b.id
+                where 1 = 1
+        <if test="patient.name != null and patient.name != ''">
+            and (b.nickname like concat('%', #{patient.name}, '%') or a.name like concat('%', #{patient.name}, '%'))
+        </if>
+        <if test="patient.mobile != null and patient.mobile != ''">
+            and a.mobile like concat('%', #{patient.mobile}, '%')
+        </if>
+        order by a.create_time desc, a.id desc
+    </select>
+
+    <select id="countByUserId" resultType="int">
+        SELECT COUNT(1) FROM t_patient WHERE user_id = #{userId,jdbcType=INTEGER}
+        <if test="isDefault != null">
+            AND is_default = #{isDefault,jdbcType=INTEGER}
+        </if>
+    </select>
+
+    <select id="selectByLastRecord" resultMap="BaseResultMap">
+        SELECT * FROM t_patient WHERE user_id = #{userId,jdbcType=INTEGER} and is_delete = 0
+        ORDER BY id DESC LIMIT 1
+    </select>
+
+    <update id="updateToDefaultById">
+        UPDATE t_patient SET is_default = 1 WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateToNotDefaultById">
+        UPDATE t_patient SET is_default = 0 WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+</mapper>

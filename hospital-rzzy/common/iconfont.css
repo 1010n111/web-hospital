@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "iconfont"; /* Project id 2588282 */
+  src: url('//at.alicdn.com/t/font_2588282_ribki5w5y5b.woff2?t=1622686186107') format('woff2'),
+       url('//at.alicdn.com/t/font_2588282_ribki5w5y5b.woff?t=1622686186107') format('woff'),
+       url('//at.alicdn.com/t/font_2588282_ribki5w5y5b.ttf?t=1622686186107') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-shouye:before {
+  content: "\e651";
+}
+
+.icon-menzhenguahao:before {
+  content: "\e60c";
+}
+
+.icon-keshi:before {
+  content: "\e632";
+}
+
+.icon-liebiao:before {
+  content: "\e660";
+}
+
+.icon-dituzuobiao:before {
+  content: "\e636";
+}
+
+.icon-guanzhu:before {
+  content: "\e739";
+}
+
+.icon-renyuanxinxi:before {
+  content: "\e610";
+}
+
+.icon-jiaofei-xianxing:before {
+  content: "\e607";
+}
+
+.icon-juecebaogao:before {
+  content: "\e604";
+}
+
+.icon-wode:before {
+  content: "\e642";
+}
+
+.icon-gonggao:before {
+  content: "\e633";
+}
+
+.icon-zhuankezhuanbing:before {
+  content: "\e623";
+}
+
+.icon-zhuankeyisheng:before {
+  content: "\e626";
+}
+
+.icon-wendang:before {
+  content: "\e6c1";
+}
+
+.icon-xiaoxi:before {
+  content: "\e60d";
+}

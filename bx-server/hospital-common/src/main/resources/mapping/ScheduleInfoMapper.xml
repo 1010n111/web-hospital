@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.ScheduleInfoMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleInfo">
+        <!--@mbg.generated-->
+        <!--@Table t_schedule_info-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+        <result column="dept_id" jdbcType="INTEGER" property="deptId"/>
+        <result column="doctor_name" jdbcType="VARCHAR" property="doctorName"/>
+        <result column="doctor_id" jdbcType="INTEGER" property="doctorId"/>
+        <result column="reg_type_id" jdbcType="VARCHAR" property="regTypeId"/>
+        <result column="reg_type_name" jdbcType="VARCHAR" property="regTypeName"/>
+        <result column="visit_date" jdbcType="DATE" property="visitDate"/>
+        <result column="visit_type" jdbcType="TINYINT" property="visitType"/>
+        <result column="begin_time" jdbcType="TIME" property="beginTime"/>
+        <result column="end_time" jdbcType="TIME" property="endTime"/>
+        <result column="special" jdbcType="TINYINT" property="special"/>
+        <result column="reg_fee" jdbcType="DECIMAL" property="regFee"/>
+        <result column="total_num" jdbcType="INTEGER" property="totalNum"/>
+        <result column="remain_num" jdbcType="INTEGER" property="remainNum"/>
+        <result column="interval_min" jdbcType="INTEGER" property="intervalMin"/>
+        <result column="source" jdbcType="TINYINT" property="source"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <select id="selectWithDoctorDetail" resultType="com.xinhis.hospital.vo.app.DoctorControllerVO$ScheduleInfoVO">
+        SELECT *
+        FROM t_schedule_info
+        WHERE doctor_id = #{doctorId,jdbcType=INTEGER}
+          AND status = 0
+          AND visit_date &gt;= #{dateFrom,jdbcType=TIMESTAMP}
+          AND visit_date &lt;= #{dateThru,jdbcType=TIMESTAMP}
+    </select>
+
+    <update id="updateNumByRegister">
+        UPDATE t_schedule_info
+        SET remain_num = remain_num - 1
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateNumByRegisterCancel">
+        UPDATE t_schedule_info
+        SET remain_num = remain_num + 1
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="addNumSchedule">
+        UPDATE t_schedule_info
+        set total_num = total_num + #{totalNum}
+          , remain_num= remain_num + #{totalNum}
+        where id = #{id}
+    </update>
+
+    <update id="timeoutUnlock">
+        update t_schedule_info a
+        set a.remain_num  = (a.remain_num + 1),
+            a.update_time = now()
+        where a.id = #{id} and a.remain_num=#{currentRemainNum}
+    </update>
+
+    <select id="selectScheduleDoctorList" resultType="com.xinhis.hospital.model.Doctor">
+        SELECT d.*,sd.remain_num,sd.begin_time schedule_begin_time ,
+               sd.end_time schedule_end_time,sd.id schedule_detail_id from
+                  t_schedule_detail sd
+                  join t_schedule_info i on sd.schedule_id=i.id
+                join t_doctor d on d.id=i.doctor_id
+        where i.visit_date=#{visitDate}
+          and i.dept_id=#{deptId} and i.visit_type=#{visitType}
+        order by   sd.begin_time
+    </select>
+</mapper>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.DoctorMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.Doctor">
+    <!--@mbg.generated-->
+    <!--@Table t_doctor-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="his_dept_id" jdbcType="VARCHAR" property="hisDeptId" />
+
+    <result column="his_dept_names" jdbcType="VARCHAR" property="deptName" />
+    <result column="his_doctor_id" jdbcType="VARCHAR" property="hisDoctorId" />
+
+      <result column="department_id" jdbcType="INTEGER" property="departmentId" />
+
+    <result column="doctor_number" jdbcType="VARCHAR" property="doctorNumber" />
+    <result column="doctor_name" jdbcType="VARCHAR" property="doctorName" />
+    <result column="sex" jdbcType="INTEGER" property="sex" />
+    <result column="birthday" jdbcType="VARCHAR" property="birthday" />
+    <result column="professional_title" jdbcType="VARCHAR" property="professionalTitle" />
+    <result column="work_date" jdbcType="DATE" property="workDate" />
+    <result column="speciality" jdbcType="VARCHAR" property="speciality" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="school" jdbcType="VARCHAR" property="school" />
+    <result column="introduction" jdbcType="LONGVARCHAR" property="introduction" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="special" jdbcType="TINYINT" property="special" />
+    <result column="select_display" jdbcType="TINYINT" property="selectDisplay" />
+    <result column="iseq" jdbcType="INTEGER" property="iseq" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, his_dept_id, his_doctor_id, doctor_number, doctor_name, sex, birthday, professional_title,
+    work_date, speciality, image_url, school, introduction, `status`, special, select_display, iseq,
+    create_by, create_time, update_by, update_time
+  </sql>
+
+    <select id="selectByHisDoctorId" resultMap="BaseResultMap">
+    SELECT * FROM t_doctor WHERE his_doctor_id = #{hisDoctorId,jdbcType=VARCHAR} LIMIT 1
+  </select>
+
+    <select id="getOutpatientDoctors" resultMap="BaseResultMap">
+        select a.* from  t_doctor a
+        inner join  t_department b on  a.his_dept_id = b.his_dept_id
+        where a.status  = 0 and a.select_display = 1 and  b.status =0 and  b.dept_type = 1
+    </select>
+
+    <select id="getOutpatientDoctorsByDeptId" resultMap="BaseResultMap">
+      select a.* from  t_doctor a
+      inner join  t_department b on  a.his_dept_id = b.his_dept_id
+      where a.status  = 0
+<!--        and a.select_display = 1 -->
+        and  b.status =0
+        and  b.dept_type = 1
+        and a.his_dept_id = #{hisDeptId,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectEnabledDoctorsByHisDeptId" resultMap="BaseResultMap">
+      select d.*
+      from t_doctor d
+      join t_department td on td.his_dept_id = d.his_dept_id
+      where d.his_dept_id = #{hisDeptId,jdbcType=VARCHAR}
+        and d.status = 0
+        and td.status = 0
+      order by d.iseq asc
+    </select>
+
+    <select id="selectFollowPage" resultMap="BaseResultMap">
+        SELECT a.* FROM t_follow f LEFT JOIN t_doctor a ON (f.doctor_id = a.id)
+        WHERE a.status = 0 AND f.user_id = #{userId,jdbcType=INTEGER}
+        ORDER BY f.id DESC
+    </select>
+
+  <select id="selectBySpecial" resultMap="BaseResultMap">
+    SELECT * FROM t_doctor WHERE special = 1 AND status = 0 order by iseq  LIMIT 10
+  </select>
+
+  <select id="countBySpecial" resultType="int">
+    SELECT COUNT(1) FROM t_doctor WHERE special = 1 AND status = 0
+  </select>
+
+
+  <select id="selectListByDepartmentDoctor" resultMap="BaseResultMap" >
+      SELECT d.*,GROUP_CONCAT(td.dept_name) as his_dept_names,MAX(td.id) as department_id from t_department_doctor dd
+      join t_doctor d on d.his_doctor_id = dd.his_doctor_id
+      join t_department td on td.his_dept_id = dd.his_dept_id
+      where 1=1
+      <if test="hisDeptId != null and hisDeptId!=''">
+          and dd.his_dept_id=#{hisDeptId}
+      </if>
+      <if test="deptId != null">
+          and td.id=#{deptId}
+      </if>
+      <if test="doctorIds!=null">
+          and d.id in
+          <foreach collection="doctorIds" index="index" item="item" open="(" separator="," close=")">
+              #{item}
+          </foreach>
+      </if>
+      <if test="doctorName != null and doctorName!=''">
+          and d.doctor_name=#{doctorName}
+      </if>
+      <if test="status != null">
+          and d.status=#{status}
+      </if>
+      GROUP BY d.id
+      <if test="orderWay==1">
+          order by d.iseq
+      </if>
+      <if test="orderWay!=1">
+          order by d.iseq desc
+      </if>
+  </select>
+
+    <select id="selectListByDepartmentDoctorOutpatient" resultMap="BaseResultMap" >
+        <!--        SELECT doc.* from (-->
+        <!--        SELECT d.*, GROUP_CONCAT(td.dept_name) as his_dept_names, MAX(td.id) as department_id-->
+        <!--        from t_department_doctor dd-->
+        <!--        join t_doctor d on d.his_doctor_id = dd.his_doctor_id-->
+        <!--        join t_department td on td.his_dept_id = dd.his_dept_id-->
+        <!--        where 1 = 1-->
+        <!--        <if test="hisDeptId != null and hisDeptId!=''">-->
+        <!--            and dd.his_dept_id=#{hisDeptId}-->
+        <!--        </if>-->
+        <!--        <if test="deptId != null">-->
+        <!--            and td.id=#{deptId}-->
+        <!--        </if>-->
+        <!--        <if test="doctorIds!=null">-->
+        <!--            and d.id in-->
+        <!--            <foreach collection="doctorIds" index="index" item="item" open="(" separator="," close=")">-->
+        <!--                #{item}-->
+        <!--            </foreach>-->
+        <!--        </if>-->
+        <!--        <if test="doctorName != null and doctorName!=''">-->
+        <!--            and d.doctor_name=#{doctorName}-->
+        <!--        </if>-->
+        <!--        <if test="status != null">-->
+        <!--            and d.status=#{status}-->
+        <!--        </if>-->
+        <!--        GROUP BY d.id-->
+        <!--        <if test="orderWay==1">-->
+        <!--            order by d.iseq-->
+        <!--        </if>-->
+        <!--        <if test="orderWay!=1">-->
+        <!--            order by d.iseq desc-->
+        <!--        </if>-->
+        <!--        ) doc-->
+        <!--        left join t_department dep on doc.his_dept_id=dep.his_dept_id-->
+        <!--        WHERE dep.dept_type in (1)-->
+
+
+        SELECT d.*, GROUP_CONCAT(td.dept_name) as his_dept_names, MAX(td.id) as department_id
+        from t_department_doctor dd
+        join t_doctor d on d.his_doctor_id = dd.his_doctor_id
+        join t_department td on td.his_dept_id = dd.his_dept_id
+        where 1 = 1
+        <if test="hisDeptId != null and hisDeptId!=''">
+            and dd.his_dept_id=#{hisDeptId}
+        </if>
+        <if test="deptId != null">
+            and td.id=#{deptId}
+        </if>
+        <if test="doctorIds!=null">
+            and d.id in
+            <foreach collection="doctorIds" index="index" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="doctorName != null and doctorName!=''">
+            and d.doctor_name=#{doctorName}
+        </if>
+        <if test="status != null">
+            and d.status=#{status}
+        </if>
+        GROUP BY d.id
+        <if test="orderWay==1">
+            order by d.iseq
+        </if>
+        <if test="orderWay!=1">
+            order by d.iseq desc
+        </if>
+    </select>
+
+</mapper>

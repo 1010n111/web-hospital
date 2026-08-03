@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.ScheduleDetailMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleDetail">
+        <!--@mbg.generated-->
+        <!--@Table t_schedule_detail-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="schedule_id" jdbcType="INTEGER" property="scheduleId"/>
+        <result column="visit_type" jdbcType="TINYINT" property="visitType"/>
+        <result column="begin_time" jdbcType="TIMESTAMP" property="beginTime"/>
+        <result column="end_time" jdbcType="TIMESTAMP" property="endTime"/>
+        <result column="total_num" jdbcType="INTEGER" property="totalNum"/>
+        <result column="remain_num" jdbcType="INTEGER" property="remainNum"/>
+        <result column="lock_num" jdbcType="INTEGER" property="lockNum"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="uniqueidentifier" jdbcType="VARCHAR" property="uniqueidentifier"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, schedule_id, visit_type, begin_time, end_time, total_num, remain_num, lock_num,
+        `status`,uniqueidentifier, create_by, create_time, update_by, update_time
+    </sql>
+
+    <select id="selectWithDoctorDetail" resultType="com.xinhis.hospital.vo.app.DoctorControllerVO$ScheduleDetailVO">
+        SELECT tsd.*
+        FROM t_schedule_info tsi
+                     LEFT JOIN t_schedule_detail tsd ON (tsi.id = tsd.schedule_id)
+        WHERE tsi.doctor_id = #{doctorId,jdbcType=INTEGER}
+          AND tsi.status = 0
+          AND tsi.visit_date &gt;= #{dateFrom,jdbcType=TIMESTAMP}
+          AND tsi.visit_date &lt;= #{dateThru,jdbcType=TIMESTAMP}
+    </select>
+
+    <update id="updateNumByRegister">
+        update t_schedule_detail
+        SET lock_num   = lock_num + 1,
+            remain_num = remain_num - 1
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateNumByRegisterPaymentSucceed">
+        update t_schedule_detail
+        SET lock_num = lock_num - 1
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateNumByRegisterCancel">
+        update t_schedule_detail
+                SET status=0,
+                    remain_num = remain_num + 1
+        <if test="updateLockNum">
+            ,
+                    lock_num = lock_num + 1
+        </if>
+        WHERE id = #{id,jdbcType=INTEGER} and total_num>=remain_num + 1
+    </update>
+
+    <update id="addNum">
+        update t_schedule_detail
+        set status=0
+          , total_num=(total_num + #{num})
+          , remain_num = (remain_num + #{num})
+        where id = #{id}
+    </update>
+    <select id="getScheduleDetails" resultType="map">
+        select b.doctor_id   doctorId
+             , c.doctor_name doctorName
+             , b.visit_date  visitDate
+             , b.visit_type  visitType
+             , a.id
+             , a.begin_time  beginTime
+             , a.end_time    endTime
+             , a.total_num   totalNum
+             , a.remain_num  remainNum
+             , a.status
+        from t_schedule_detail a
+                     inner join t_schedule_info b on a.schedule_id = b.id
+                     inner join t_doctor c on b.doctor_id = c.id
+        where 1 = 1
+          and a.schedule_id = #{scheduleId}
+    </select>
+
+    <!-- 超时解锁号源 -->
+    <update id="timeoutUnlock">
+        update t_schedule_detail a
+        set a.status     = 0,
+            a.remain_num = a.remain_num + 1,
+            a.lock_num=a.lock_num - 1,
+            a.update_time = now()
+        where 1=1 and (a.lock_num - 1 >= 0)
+          and a.id = #{id} and a.lock_num=#{currentLockNum}
+    </update>
+
+    <select id="selectLockRemainNum"  resultType="map">
+        SELECT sd.lock_num,si.remain_num from t_schedule_detail sd
+        join t_schedule_info si on si.id=sd.schedule_id
+        where sd.id=#{detailId}
+    </select>
+
+
+    <select id="selectRemainNumByDeptId" resultType="java.util.Map">
+
+        SELECT sum(d.remain_num) remain_num,i.visit_date,i.visit_type from t_schedule_detail d join t_schedule_info i on d.schedule_id=i.id
+        where i.dept_id=#{deptId} and i.visit_date>=#{beginVisitDate}
+        and <![CDATA[i.visit_date<=#{endVisitDate}]]>
+        group by i.visit_date,i.visit_type
+        ORDER BY i.visit_date
+    </select>
+</mapper>

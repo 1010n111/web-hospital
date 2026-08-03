@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.PayRecordMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.PayRecord">
+        <!--@mbg.generated-->
+        <!--@Table t_pay_record-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="patient_id" jdbcType="INTEGER" property="patientId"/>
+        <result column="order_id" jdbcType="VARCHAR" property="orderId"/>
+        <result column="out_trade_no" jdbcType="VARCHAR" property="outTradeNo"/>
+        <result column="pay_title" jdbcType="VARCHAR" property="payTitle"/>
+        <result column="pay_amount" jdbcType="DECIMAL" property="payAmount"/>
+        <result column="fee_sumamt" jdbcType="DECIMAL" property="feeSumamt"/>
+        <result column="psn_acct_pay" jdbcType="DECIMAL" property="psnAcctPay"/>
+        <result column="fund_pay" jdbcType="DECIMAL" property="fundPay"/>
+        <result column="deposit" jdbcType="DECIMAL" property="deposit"/>
+        <result column="comm_medical_amt" jdbcType="DECIMAL" property="commMedicalAmt"/>
+        <result column="pay_time" jdbcType="TIMESTAMP" property="payTime"/>
+        <result column="pay_state" jdbcType="TINYINT" property="payState"/>
+        <result column="pay_type" jdbcType="TINYINT" property="payType"/>
+        <result column="pay_model" jdbcType="TINYINT" property="payModel"/>
+        <result column="agt_ord_num" jdbcType="VARCHAR" property="agtOrdNum"/>
+        <result column="time_end" jdbcType="TIMESTAMP" property="timeEnd"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, user_id, patient_id, order_id, out_trade_no, pay_title, pay_amount,
+        pay_time, pay_state, pay_type, pay_model, agt_ord_num, time_end,
+        create_by, create_time, update_by, update_time
+    </sql>
+
+    <update id="updateToPaymentSucceed">
+        UPDATE t_pay_record
+        SET pay_state   = 1,
+            pay_time    = #{paymentSucceedDate,jdbcType=TIMESTAMP},
+            agt_ord_num = #{transactionId,jdbcType=VARCHAR}
+        WHERE id = #{payRecordId,jdbcType=INTEGER} and pay_state=0
+    </update>
+
+    <update id="updatePayStateToCancel">
+        UPDATE t_pay_record
+        SET pay_state   = 2,
+            update_time = now()
+        WHERE id = #{payRecordId,jdbcType=INTEGER}
+    </update>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_pay_record
+        WHERE order_id = #{orderId,jdbcType=VARCHAR}
+        LIMIT 1
+    </select>
+    <select id="selectByOrderIdAndPayMode" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_pay_record
+        WHERE order_id = #{orderId,jdbcType=VARCHAR} and pay_model = #{payMode,jdbcType=INTEGER}
+        LIMIT 1
+    </select>
+    <update id="updateOutTradeNo">
+        UPDATE t_pay_record
+        SET out_trade_no = #{outTradeNo,jdbcType=VARCHAR}
+        WHERE id = #{payRecordId,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateAgtOrdNum">
+        UPDATE t_pay_record
+        SET agt_ord_num = #{agtOrdNum,jdbcType=VARCHAR}
+        WHERE id = #{payRecordId,jdbcType=INTEGER}
+    </update>
+
+    <update id="updatePayStateToRefund">
+        UPDATE t_pay_record
+        SET pay_state = 3
+        WHERE id = #{payRecordId,jdbcType=INTEGER}
+    </update>
+
+    <select id="getPayRecordList" resultType="java.util.Map">
+        select b.name,
+        a.id,
+        a.out_trade_no outTradeNo,
+        a.pay_type payType,
+        a.pay_model payModel,
+        a.pay_amount payAmount,
+        a.pay_time payTime,
+        a.time_end timeEnd,
+        a.pay_state payState,
+        a.sync_status syncStatus
+        from t_pay_record a
+        inner join t_patient b on a.patient_id = b.id
+        where 1 = 1
+        <if test="payType != null">
+            and a.pay_type = #{payType}
+        </if>
+        <if test="payModel != null">
+            and a.pay_model = #{payModel}
+        </if>
+        <if test="name != null and name != ''">
+            and b.name like concat('%', #{name}, '%')
+        </if>
+        order by a.id desc
+    </select>
+
+    <update id="closeTimeoutPayRecord">
+        update t_pay_record a
+        set a.pay_state =3
+        where a.pay_state = 0
+          and timestampdiff(MINUTE, a.pay_time, now()) > 15
+    </update>
+    <update id="closeTimeoutPayRecordByOrderId">
+        update t_pay_record a
+        set a.pay_state = #{payState,jdbcType=TINYINT},
+            a.update_time = now()
+        where a.pay_state = 0
+          and a.order_id = #{orderId,jdbcType=VARCHAR}
+    </update>
+    <select id="getTodaySummary" resultType="java.util.Map">
+        SELECT
+            COALESCE(SUM(CASE WHEN a.pay_type = 1 THEN 1 ELSE 0 END), 0) outTotal,
+            COALESCE(SUM(CASE WHEN a.pay_type = 1 THEN a.pay_amount ELSE 0 END), 0) outAmount,
+
+            COALESCE(SUM(CASE WHEN a.pay_type = 2 THEN 1 ELSE 0 END), 0) hosTotal,
+            COALESCE(SUM(CASE WHEN a.pay_type = 2 THEN a.pay_amount ELSE 0 END), 0) hosAmount,
+
+            COALESCE(SUM(CASE WHEN a.pay_type = 3 THEN 1 ELSE 0 END), 0) regTotal,
+            COALESCE(SUM(CASE WHEN a.pay_type = 3 THEN a.pay_amount ELSE 0 END), 0) regAmount
+            FROM
+                t_pay_record a
+            WHERE
+              a.pay_type in (1,2,3)
+            AND
+                a.pay_state = 1
+            AND a.pay_time > CURDATE()
+    </select>
+    <select id="selectByOutTradeNo" resultMap="BaseResultMap">
+        select * from t_pay_record a where a.out_trade_no = #{outTradeNo} and pay_state=1  order by id desc limit 1
+    </select>
+
+    <!--更新his 同步状态 -->
+    <update id="updateHisSyncStatus">
+        update t_pay_record a set a.sync_status = #{syncStaus}  where a.pay_state = 1 and  a.sync_status = 1 and a.id = #{id}
+    </update>
+
+    <insert id="backupPayRecordsByCreateTimeRange">
+        INSERT IGNORE INTO t_pay_record_backup (
+            source_pay_record_id,
+            backup_date,
+            backup_time,
+            user_id,
+            patient_id,
+            order_id,
+            out_trade_no,
+            pay_title,
+            pay_amount,
+            fee_sumamt,
+            psn_acct_pay,
+            fund_pay,
+            deposit,
+            comm_medical_amt,
+            pay_time,
+            pay_state,
+            pay_type,
+            pay_model,
+            agt_ord_num,
+            time_end,
+            sync_status,
+            create_by,
+            create_time,
+            update_by,
+            update_time
+        )
+        SELECT
+            id,
+            #{backupDate,jdbcType=DATE},
+            NOW(),
+            user_id,
+            patient_id,
+            order_id,
+            out_trade_no,
+            pay_title,
+            pay_amount,
+            fee_sumamt,
+            psn_acct_pay,
+            fund_pay,
+            deposit,
+            comm_medical_amt,
+            pay_time,
+            pay_state,
+            pay_type,
+            pay_model,
+            agt_ord_num,
+            time_end,
+            sync_status,
+            create_by,
+            create_time,
+            update_by,
+            update_time
+        FROM t_pay_record
+        WHERE create_time &gt;= #{startTime,jdbcType=TIMESTAMP}
+          AND create_time &lt; #{endTime,jdbcType=TIMESTAMP}
+    </insert>
+
+
+</mapper>

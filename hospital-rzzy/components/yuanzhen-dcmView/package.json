@@ -1,0 +1,11 @@
+{
+  "name": "dcmview",
+  "version": "1.1.0",
+  "description": "基于cornerstone.js的前端预览dicom医学影像组件",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.DepartmentMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.Department">
+    <!--@mbg.generated-->
+    <!--@Table t_department-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="his_dept_id" jdbcType="VARCHAR" property="hisDeptId" />
+    <result column="dept_name" jdbcType="VARCHAR" property="deptName" />
+    <result column="dept_type" jdbcType="TINYINT" property="deptType" />
+    <result column="code" jdbcType="VARCHAR" property="code" />
+    <result column="image_url" jdbcType="VARCHAR" property="imageUrl" />
+    <result column="telephone" jdbcType="VARCHAR" property="telephone" />
+    <result column="position" jdbcType="VARCHAR" property="position" />
+    <result column="introduction" jdbcType="LONGVARCHAR" property="introduction" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="special" jdbcType="TINYINT" property="special" />
+    <result column="iseq" jdbcType="INTEGER" property="iseq" />
+    <result column="parent_id" jdbcType="INTEGER" property="parentId" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, his_dept_id, dept_name, dept_type, code, image_url, telephone, `position`, introduction, 
+    `status`, special, iseq, parent_id, create_by, create_time, update_by, update_time
+  </sql>
+
+  <select id="selectHasChildrenDepartmentIds" resultType="java.lang.Integer">
+    SELECT parent_id FROM t_department
+    WHERE `status` = 0
+    AND parent_id IN <foreach close=")" collection="ids" item="id" open="(" separator=",">#{id,jdbcType=INTEGER}</foreach>
+    GROUP BY parent_id
+    HAVING COUNT(id) &gt; 0
+  </select>
+
+  <select id="selectByHisDeptId" resultMap="BaseResultMap">
+    SELECT * FROM t_department WHERE his_dept_id = #{hisDeptId,jdbcType=VARCHAR} LIMIT 1
+  </select>
+
+  <select id="selectBySpecial" resultMap="BaseResultMap">
+    SELECT * FROM t_department
+    WHERE special = 1
+<!--      AND dept_type = 1 -->
+    order by iseq LIMIT 4
+  </select>
+
+  <select id="countBySpecial" resultType="int">
+    SELECT COUNT(1) FROM t_department WHERE special = 1
+<!--                                        AND dept_type = 1-->
+  </select>
+</mapper>

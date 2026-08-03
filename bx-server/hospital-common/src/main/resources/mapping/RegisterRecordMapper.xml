@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.RegisterRecordMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.RegisterRecord">
+        <!--@mbg.generated-->
+        <!--@Table t_register_record-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="patient_id" jdbcType="INTEGER" property="patientId"/>
+        <result column="dept_id" jdbcType="INTEGER" property="deptId"/>
+        <result column="dept_name" jdbcType="VARCHAR" property="deptName"/>
+        <result column="doctor_id" jdbcType="INTEGER" property="doctorId"/>
+        <result column="doctor_name" jdbcType="VARCHAR" property="doctorName"/>
+        <result column="schedule_id" jdbcType="INTEGER" property="scheduleId"/>
+        <result column="schedule_detail_id" jdbcType="INTEGER" property="scheduleDetailId"/>
+        <result column="order_id" jdbcType="VARCHAR" property="orderId"/>
+        <result column="out_trade_no" jdbcType="VARCHAR" property="outTradeNo"/>
+        <result column="reg_type_id" jdbcType="VARCHAR" property="regTypeId"/>
+        <result column="reg_type_name" jdbcType="VARCHAR" property="regTypeName"/>
+        <result column="reg_fee" jdbcType="DECIMAL" property="regFee"/>
+        <result column="reg_date" jdbcType="TIMESTAMP" property="regDate"/>
+        <result column="visit_date" jdbcType="DATE" property="visitDate"/>
+        <result column="begin_time" jdbcType="TIME" property="beginTime"/>
+        <result column="end_time" jdbcType="TIME" property="endTime"/>
+        <result column="source" jdbcType="TINYINT" property="source"/>
+        <result column="his_register_id" jdbcType="VARCHAR" property="hisRegisterId"/>
+        <result column="his_patient_mz_no" jdbcType="VARCHAR" property="hisPatientMzNo"/>
+        <result column="status" jdbcType="TINYINT" property="status"/>
+        <result column="sync_status" jdbcType="TINYINT" property="syncStatus"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+
+    <update id="updateOutTradeNoById">
+        UPDATE t_register_record
+        SET out_trade_no = #{outTradeNo,jdbcType=VARCHAR}
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT *
+        FROM t_register_record
+        WHERE order_id = #{orderId,jdbcType=VARCHAR}
+        LIMIT 1
+    </select>
+
+    <update id="updateStateToPaymentSucceed">
+        UPDATE t_register_record
+        SET status      = 1,
+            update_time = now()
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <update id="updateStateToCancel">
+        UPDATE t_register_record
+        SET status = 3,
+            update_time = now()
+        WHERE id = #{id,jdbcType=INTEGER}
+    </update>
+
+    <select id="selectByList" resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$ListItem">
+        SELECT rr.*,
+        p.name as patientName,
+        p.mobile as patientMobile
+        from t_register_record rr
+        left join t_patient p on (p.id = rr.patient_id)
+        where rr.user_id = #{userId,jdbcType=INTEGER}
+        <if test="patientId != null">
+            AND rr.patient_id = #{patientId,jdbcType=INTEGER}
+        </if>
+        <if test="hisHisRegRecordIds != null">
+            AND rr.his_register_id IN
+            <foreach collection="hisHisRegRecordIds" open="(" close=")" item="hisId" separator=",">
+                #{hisId,jdbcType=VARCHAR}
+            </foreach>
+        </if>
+        <if test="unPayment">
+            AND rr.status = 0
+        </if>
+        order by rr.id desc
+    </select>
+
+    <select id="selectDetailById" resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$DetailRes">
+        SELECT rr.*,
+               p.name   as patientName,
+               p.mobile as patientMobile,d.image_url doctorAvatar
+        from t_register_record rr
+        join t_doctor d on d.id = rr.doctor_id
+                     left join t_patient p on (p.id = rr.patient_id)
+        where rr.id = #{id,jdbcType=INTEGER}
+        limit 1
+    </select>
+
+    <select id="getTimeOutRegisterRecordList" resultMap="BaseResultMap">
+        select *
+        from t_register_record a
+        where a.reg_fee > 0
+          and a.status = 0
+          and timestampdiff(MINUTE, a.reg_date, now()) > 15
+    </select>
+
+    <!--超时取消 -->
+    <update id="timeoutCancel">
+         update t_register_record a set a.status = 3 where a.status = 0 and a.id = #{id}
+    </update>
+
+    <select id="selectByOutTradeNo" resultMap="BaseResultMap">
+        select * from t_register_record a where a.out_trade_no = #{outTradeNo} limit 1
+    </select>
+
+    <select id="countByRegisterRecord" resultType="int">
+        SELECT COUNT(1) FROM t_register_record WHERE patient_id = #{patientId,jdbcType=INTEGER}
+        AND doctor_id = #{doctorId,jdbcType=INTEGER}
+        AND visit_date = #{visitDate,jdbcType=TIMESTAMP}
+        AND status IN (0, 1)
+    </select>
+
+
+
+
+    <select id="selectByHisRegisterRecordId" resultMap="BaseResultMap">
+        SELECT * FROM t_register_record WHERE his_register_id = #{hisRegisterRecordId,jdbcType=VARCHAR} LIMIT 1
+    </select>
+
+    <select id="selectDetailByHisRegisterRecordId"
+            resultType="com.xinhis.hospital.vo.app.RegisterRecordControllerVO$DetailRes">
+        SELECT rr.*,
+            p.name   AS patientName,
+            p.mobile AS patientMobile
+        FROM t_register_record rr
+        LEFT JOIN t_patient p ON (p.id = rr.patient_id)
+            WHERE rr.his_register_id = #{hisRegisterRecordId,jdbcType=VARCHAR}
+        LIMIT 1
+    </select>
+
+    <select id="selectByHisHisRegRecordIds" resultMap="BaseResultMap">
+        SELECT * FROM t_register_record WHERE his_register_id IN
+        <foreach collection="hisHisRegRecordIds" open="(" close=")" item="id" separator=",">#{id}</foreach>
+    </select>
+
+</mapper>

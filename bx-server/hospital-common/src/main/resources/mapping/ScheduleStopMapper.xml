@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.ScheduleStopMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleStop">
+    <!--@mbg.generated-->
+    <!--@Table t_schedule_stop-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="schedule_id" jdbcType="INTEGER" property="scheduleId" />
+    <result column="reason" jdbcType="VARCHAR" property="reason" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, schedule_id, reason, create_by, create_time, update_by, update_time
+  </sql>
+
+    <select id="getScheduleStopPageInfo" resultType="map">
+        select
+          b.dept_name deptName
+         ,b.doctor_name doctorName
+         ,b.visit_date  visitDate
+         ,b.visit_type  visitType
+         ,b.reg_type    regType
+         ,b.begin_time  beginTime
+         ,b.end_time    endTime
+         ,b.status
+         ,a.reason
+         from t_schedule_stop a
+        inner join t_schedule_info b on  a.schedule_id = b.id
+        where 1=1
+        <if test="deptId != null">
+          and b.dept_id = #{deptId}
+        </if>
+        <if test="doctorName != null and doctorName != ''">
+          and  b.doctor_name = #{doctorName}
+        </if>
+        order by a.id desc
+
+    </select>
+</mapper>

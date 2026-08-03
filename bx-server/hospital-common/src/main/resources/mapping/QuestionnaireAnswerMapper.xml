@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.QuestionnaireAnswerMapper">
+    <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.QuestionnaireAnswer">
+        <!--@mbg.generated-->
+        <!--@Table t_questionnaire_answer-->
+        <id column="id" jdbcType="INTEGER" property="id"/>
+        <result column="user_id" jdbcType="INTEGER" property="userId"/>
+        <result column="patient_id" jdbcType="INTEGER" property="patientId"/>
+        <result column="questionnaire_id" jdbcType="INTEGER" property="questionnaireId"/>
+        <result column="item_id" jdbcType="VARCHAR" property="itemId"/>
+        <result column="item_name" jdbcType="VARCHAR" property="itemName"/>
+        <result column="item_answer" jdbcType="VARCHAR" property="itemAnswer"/>
+        <result column="create_by" jdbcType="VARCHAR" property="createBy"/>
+        <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="update_by" jdbcType="VARCHAR" property="updateBy"/>
+        <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    </resultMap>
+    <sql id="Base_Column_List">
+        <!--@mbg.generated-->
+        id, user_id, patient_id, questionnaire_id, item_id, item_name, item_answer, create_by,
+        create_time, update_by, update_time
+    </sql>
+    <select id="getQuestionnaireAnswerList" resultType="map">
+
+         SELECT
+            b.id,
+            c.nickname,
+            a.title,
+            b.item_name itemName,
+            b.item_answer itemAnswer,
+            DATE(b.create_time) answerDate
+        FROM
+            t_questionnaire a
+        INNER JOIN t_questionnaire_answer b ON a.id = b.questionnaire_id
+        INNER JOIN t_user c ON b.user_id = c.id
+        where 1=1
+        order by  b.id desc
+
+    </select>
+</mapper>

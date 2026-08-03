@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xinhis.hospital.mapper.ScheduleConfigMapper">
+  <resultMap id="BaseResultMap" type="com.xinhis.hospital.model.ScheduleConfig">
+    <!--@mbg.generated-->
+    <!--@Table t_schedule_config-->
+    <id column="id" jdbcType="INTEGER" property="id" />
+    <result column="visit_type" jdbcType="TINYINT" property="visitType" />
+    <result column="begin_time" jdbcType="TIME" property="beginTime" />
+    <result column="end_time" jdbcType="TIME" property="endTime" />
+    <result column="total_num" jdbcType="INTEGER" property="totalNum" />
+    <result column="interval_min" jdbcType="INTEGER" property="intervalMin" />
+    <result column="status" jdbcType="TINYINT" property="status" />
+    <result column="create_by" jdbcType="VARCHAR" property="createBy" />
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime" />
+    <result column="update_by" jdbcType="VARCHAR" property="updateBy" />
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    id, visit_type, begin_time, end_time, total_num, interval_min, `status`, create_by, 
+    create_time, update_by, update_time
+  </sql>
+</mapper>
