@@ -23,8 +23,8 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/controller/PayRecordController.java:69`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:842`
+- `hospital-app/src/main/java/com/hospital/server/controller/PayRecordController.java:69`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:842`
 
 `paymentAlipayCallback` 仅从 `request.getParameterMap()` 读取参数，检查 `trade_status` 是否为 `TRADE_FINISHED` 或 `TRADE_SUCCESS`，然后解析 `body.payRecordId`、`body.serviceTypeTargetId` 并调用 `paymentCallbackHandle`。
 
@@ -36,9 +36,9 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:230`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:260`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:865`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:230`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:260`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:865`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:37`
 
 微信回调拿到了 `notifyResult.getOutTradeNo()`，但 `paymentCallbackHandle` 没有与 `payRecord.getOutTradeNo()` 比较。支付宝回调传入的是 `trade_no`，不是 `out_trade_no`。两类回调均未将渠道返回金额与 `t_pay_record.pay_amount` 比对。
@@ -59,9 +59,9 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java:52`
-- `hospital-app/src/main/java/com/xinhis/hospital/controller/PayRecordController.java:62`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:413`
+- `hospital-app/src/main/java/com/hospital/server/config/security/WebSecurityConfig.java:52`
+- `hospital-app/src/main/java/com/hospital/server/controller/PayRecordController.java:62`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:413`
 
 `/api/pay_record/payment_cancel` 在 Spring Security ignored paths 中，控制器只接收 `payRecordId`，服务层只校验支付记录存在且 `pay_state=0`，没有认证用户，也没有校验记录是否属于当前用户。
 
@@ -74,7 +74,7 @@ WHERE id = #{payRecordId} and pay_state=0
 - `hospital-common/src/main/resources/mapping/ScheduleDetailMapper.xml:37`
 - `hospital-common/src/main/resources/mapping/ScheduleDetailMapper.xml:44`
 - `hospital-common/src/main/resources/mapping/ScheduleDetailMapper.xml:50`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:421`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:421`
 
 挂号创建时：`lock_num = lock_num + 1`，`remain_num = remain_num - 1`。  
 支付成功时：`lock_num = lock_num - 1`。  
@@ -90,10 +90,10 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:204`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:230`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:455`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:654`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:204`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:230`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:455`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:654`
 
 创建订单时根据 `WXAPPType` 选择 `mpPayService` 或 `wxPayService`。但支付回调和退款回调固定用 `wxPayService.parse...`。
 
@@ -103,8 +103,8 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:584`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:531`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:584`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:531`
 
 `wxRefund` 中 `resultCode == SUCCESS` 时放入的是 `errCode`、`errCodeDes`；非成功分支才放 `refundId`。但上层在成功后返回 `refundResult.get("refundId")`。
 
@@ -114,9 +114,9 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:520`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:544`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:647`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:520`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:544`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:647`
 
 当前流程是先调用渠道退款，再插入 `RefundRecord`。微信退款回调则要求先通过 `pay_record_id` 查到退款记录。
 
@@ -127,7 +127,7 @@ WHERE id = #{payRecordId} and pay_state=0
 位置：
 
 - `hospital-common/src/main/resources/mapping/RefundRecordMapper.xml:57`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:647`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:647`
 
 退款回调没有按 `refund_trade_no`、`out_refund_no` 或渠道退款单号匹配，只取同一支付记录下第一条退款记录。
 
@@ -137,9 +137,9 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:483`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/HisRefundService.java:115`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/RegisterRecordService.java:554`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:483`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/HisRefundService.java:115`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/RegisterRecordService.java:554`
 
 `RegisterRecordService.refund` 会先查 `RefundRecord` 阻止重复退款，但 `PayRecordService.refund` 本身没有检查已有退款记录或累计退款金额。`HisRefundService` 直接调用通用退款方法。
 
@@ -149,10 +149,10 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:271`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:283`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:302`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:314`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:271`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:283`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:302`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:314`
 
 `paymentCallbackHandle` 先将支付记录置成功，再调用门诊/住院/挂号 HIS 同步和消息发送。外部 HIS 调用无法随本地事务回滚。
 
@@ -162,7 +162,7 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:301`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:301`
 - `hospital-common/src/main/resources/mapping/InpatientRecordMapper.xml`
 
 住院分支只调用 `zyPaySyncHis(payRecordId)` 并发消息。仓库中存在 `InpatientRecordMapper.updateToPaymentSucceed`，但该支付成功分支未见调用。
@@ -173,8 +173,8 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/TestCovid19Service.java:165`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:275`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/TestCovid19Service.java:165`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:275`
 
 核酸支付创建时使用 `payType=1`，与门诊缴费相同。回调处理时先通过 `outpatientRecordService.getById(serviceTypeTargetId)` 判断，如果查不到才查 `CovidTestRecord`。
 
@@ -187,8 +187,8 @@ WHERE id = #{payRecordId} and pay_state=0
 位置：
 
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:108`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:264`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:615`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:264`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:615`
 
 `closeTimeoutPayRecord` 将 15 分钟未支付记录置为 `pay_state=3`。但回调中 `pay_state=1 || pay_state=3` 会直接返回，退款成功也使用 `pay_state=3`。
 
@@ -198,8 +198,8 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:320`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:769`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:320`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:769`
 
 `paymentWxCheck` / `paymentAliCheck` 在 `payState != 0` 或支付方式不匹配时直接返回 `true`。这并不一定表示“支付成功”，也可能是取消、退款、无需处理。
 
@@ -209,7 +209,7 @@ WHERE id = #{payRecordId} and pay_state=0
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:569`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:569`
 
 退款金额使用 `amount.multiply(BigDecimal.valueOf(100L)).intValue()`，没有显式 `setScale(0, RoundingMode...)` 或校验小数位。
 
@@ -245,16 +245,16 @@ WHERE id = #{payRecordId} and pay_state=0
 
 ### 核心文件
 
-- `hospital-app/src/main/java/com/xinhis/hospital/controller/PayRecordController.java`：微信/支付宝支付回调、退款回调、支付查询、取消接口。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java`：支付单创建、回调成功处理、主动查单、取消、退款、退款回调、超时关闭、医保支付信息保存。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/RegisterRecordService.java`：挂号创建、重新支付、挂号退款、号源释放、零元挂号。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/OutpatientRecordService.java`：门诊待缴费、医保预结算、门诊支付单创建、门诊支付明细。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/InpatientRecordService.java`：住院押金支付。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/TestCovid19Service.java`：核酸/检测支付与零元支付分支。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/HisRefundService.java`：HIS 侧发起挂号、门诊、住院、核酸退款。
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/HisSyncService.java`：支付成功后同步 HIS、退款后取消挂号同步。
-- `hospital-app/src/main/java/com/xinhis/hospital/task/SyncHisStatusTask.java`：定时同步未同步的支付/退款状态到 HIS。
-- `hospital-app/src/main/java/com/xinhis/hospital/task/ReleaseLockedRegisterSourceTask.java`：定时释放超时锁定号源。
+- `hospital-app/src/main/java/com/hospital/server/controller/PayRecordController.java`：微信/支付宝支付回调、退款回调、支付查询、取消接口。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java`：支付单创建、回调成功处理、主动查单、取消、退款、退款回调、超时关闭、医保支付信息保存。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/RegisterRecordService.java`：挂号创建、重新支付、挂号退款、号源释放、零元挂号。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/OutpatientRecordService.java`：门诊待缴费、医保预结算、门诊支付单创建、门诊支付明细。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/InpatientRecordService.java`：住院押金支付。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/TestCovid19Service.java`：核酸/检测支付与零元支付分支。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/HisRefundService.java`：HIS 侧发起挂号、门诊、住院、核酸退款。
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/HisSyncService.java`：支付成功后同步 HIS、退款后取消挂号同步。
+- `hospital-app/src/main/java/com/hospital/server/task/SyncHisStatusTask.java`：定时同步未同步的支付/退款状态到 HIS。
+- `hospital-app/src/main/java/com/hospital/server/task/ReleaseLockedRegisterSourceTask.java`：定时释放超时锁定号源。
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml`：支付成功、取消、退款、超时关闭 SQL。
 - `hospital-common/src/main/resources/mapping/RefundRecordMapper.xml`：退款记录查询和状态更新 SQL。
 - `hospital-common/src/main/resources/mapping/ScheduleDetailMapper.xml`：挂号锁号、支付成功扣锁、取消/超时释放号源 SQL。

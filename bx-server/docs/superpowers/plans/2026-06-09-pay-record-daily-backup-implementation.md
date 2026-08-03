@@ -13,12 +13,12 @@
 ## File Map
 
 - Create: `sql/20260609_create_pay_record_backup.sql` - DDL for the append-only backup table.
-- Modify: `hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java` - add the backup mapper method signature.
+- Modify: `hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java` - add the backup mapper method signature.
 - Modify: `hospital-common/src/main/resources/mapping/PayRecordMapper.xml` - add the matching `INSERT IGNORE ... SELECT` statement.
-- Create: `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java` - compute the previous `Asia/Shanghai` day window and call the mapper.
-- Create: `hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java` - schedule the daily backup run.
-- Create: `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java` - isolated unit test for date-window calculation and mapper invocation.
-- Create: `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java` - isolated unit test for scheduled task delegation and failure logging behavior.
+- Create: `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java` - compute the previous `Asia/Shanghai` day window and call the mapper.
+- Create: `hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java` - schedule the daily backup run.
+- Create: `hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java` - isolated unit test for date-window calculation and mapper invocation.
+- Create: `hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java` - isolated unit test for scheduled task delegation and failure logging behavior.
 
 ## Current Source Columns
 
@@ -118,11 +118,11 @@ git commit -m "db: add pay record backup table"
 ## Task 2: Write the Backup Service Test
 
 **Files:**
-- Create: `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java`
+- Create: `hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java`
 
 - [ ] **Step 1: Create the failing service test**
 
-Create `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java` with this content:
+Create `hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java` with this content:
 
 ```java
 package com.hospital.server.service.weapp;
@@ -177,7 +177,7 @@ Expected: FAIL because `PayRecordBackupService` and `backupPayRecordsByCreateTim
 ## Task 3: Add the Mapper Method
 
 **Files:**
-- Modify: `hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java`
+- Modify: `hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java`
 
 - [ ] **Step 1: Add the method signature**
 
@@ -197,7 +197,7 @@ Modify `PayRecordMapper.java`. The file already imports `org.apache.ibatis.annot
 Run:
 
 ```bash
-rg -n "backupPayRecordsByCreateTimeRange" hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java
+rg -n "backupPayRecordsByCreateTimeRange" hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java
 ```
 
 Expected: one method declaration with three `@Param` arguments.
@@ -277,7 +277,7 @@ Add this XML statement near the other mapper statements in `PayRecordMapper.xml`
 Run:
 
 ```bash
-rg -n "backupPayRecordsByCreateTimeRange" hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml
+rg -n "backupPayRecordsByCreateTimeRange" hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml
 ```
 
 Expected: one Java method declaration and one XML statement id with the exact same name.
@@ -285,12 +285,12 @@ Expected: one Java method declaration and one XML statement id with the exact sa
 ## Task 5: Implement the Backup Service
 
 **Files:**
-- Create: `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java`
-- Test: `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java`
+- Create: `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java`
+- Test: `hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java`
 
 - [ ] **Step 1: Create the service implementation**
 
-Create `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java` with this content:
+Create `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java` with this content:
 
 ```java
 package com.hospital.server.service.weapp;
@@ -350,11 +350,11 @@ Expected: PASS.
 ## Task 6: Write the Scheduled Task Test
 
 **Files:**
-- Create: `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java`
+- Create: `hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java`
 
 - [ ] **Step 1: Create the failing scheduled task test**
 
-Create `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java` with this content:
+Create `hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java` with this content:
 
 ```java
 package com.hospital.server.task;
@@ -407,12 +407,12 @@ Expected: FAIL because `PayRecordBackupTask` does not exist yet.
 ## Task 7: Implement the Scheduled Task
 
 **Files:**
-- Create: `hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java`
-- Test: `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java`
+- Create: `hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java`
+- Test: `hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java`
 
 - [ ] **Step 1: Create the scheduled task implementation**
 
-Create `hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java` with this content:
+Create `hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java` with this content:
 
 ```java
 package com.hospital.server.task;
@@ -461,12 +461,12 @@ Expected: PASS.
 ## Task 8: Compile and Focused Verification
 
 **Files:**
-- Verify: `hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java`
+- Verify: `hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java`
 - Verify: `hospital-common/src/main/resources/mapping/PayRecordMapper.xml`
-- Verify: `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java`
-- Verify: `hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java`
-- Verify: `hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java`
-- Verify: `hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java`
+- Verify: `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java`
+- Verify: `hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java`
+- Verify: `hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java`
+- Verify: `hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java`
 
 - [ ] **Step 1: Run the focused service test**
 
@@ -549,7 +549,7 @@ Expected: changed files are limited to the migration, mapper method/XML, backup 
 Run:
 
 ```bash
-git diff -- sql/20260609_create_pay_record_backup.sql hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java
+git diff -- sql/20260609_create_pay_record_backup.sql hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java
 ```
 
 Expected: source payment table is only selected from; no SQL updates `t_pay_record`; logs include backup date/count only, not full payment objects or sensitive identifiers.
@@ -559,7 +559,7 @@ Expected: source payment table is only selected from; no SQL updates `t_pay_reco
 Do not commit unless the user explicitly asks. If committing is requested, prefer one commit for the complete backup feature:
 
 ```bash
-git add sql/20260609_create_pay_record_backup.sql hospital-common/src/main/java/com/xinhis/hospital/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordBackupService.java hospital-app/src/main/java/com/xinhis/hospital/task/PayRecordBackupTask.java hospital-app/src/test/java/com/xinhis/hospital/service/weapp/PayRecordBackupServiceTest.java hospital-app/src/test/java/com/xinhis/hospital/task/PayRecordBackupTaskTest.java
+git add sql/20260609_create_pay_record_backup.sql hospital-common/src/main/java/com/hospital/server/mapper/PayRecordMapper.java hospital-common/src/main/resources/mapping/PayRecordMapper.xml hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordBackupService.java hospital-app/src/main/java/com/hospital/server/task/PayRecordBackupTask.java hospital-app/src/test/java/com/hospital/server/service/weapp/PayRecordBackupServiceTest.java hospital-app/src/test/java/com/hospital/server/task/PayRecordBackupTaskTest.java
 git commit -m "feat: add daily pay record backup"
 ```
 

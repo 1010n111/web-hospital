@@ -21,7 +21,7 @@
 ### 配置与依赖
 
 - `hospital-app/pom.xml` 使用 `weixin-java-miniapp`、`weixin-java-mp`、`weixin-java-pay`、`weixin-java-common`，版本为 `4.0.4.B`。
-- `hospital-app/src/main/java/com/xinhis/hospital/config/weixin/WeixinConfiguration.java` 定义两个支付客户端：
+- `hospital-app/src/main/java/com/hospital/server/config/weixin/WeixinConfiguration.java` 定义两个支付客户端：
   - `mpPayService`：使用公众号 `weixin.mp.appid`。
   - `wxPayService`：使用小程序 `weixin.weapp.appid`。
 - 两个客户端共用 `weixin.pay.mchid`、`weixin.pay.mchkey`、`weixin.pay.mchCertFile`，签名方式均为 `MD5`。
@@ -49,10 +49,10 @@
 
 位置：
 
-- `hospital-common/src/main/java/com/xinhis/hospital/enums/PayStatusEnum.java:7`
+- `hospital-common/src/main/java/com/hospital/server/enums/PayStatusEnum.java:7`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:76`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:108`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:906`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:906`
 
 `PayStatusEnum` 定义：`INIT=0`、`SUCCESS=1`、`FAIL=2`、`CANCEL=3`、`REFUND=4`。但实际 SQL/代码写入并不一致：
 
@@ -74,9 +74,9 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:536`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:559`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:506`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:536`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:559`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:506`
 
 `wxRefund` 中对 `WxPayRefundResult` 的映射逻辑为：
 
@@ -100,11 +100,11 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:166`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:179`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:195`
-- `hospital-app/src/main/java/com/xinhis/hospital/config/weixin/WeixinConfiguration.java:86`
-- `hospital-app/src/main/java/com/xinhis/hospital/config/weixin/WeixinConfiguration.java:106`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:166`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:179`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:195`
+- `hospital-app/src/main/java/com/hospital/server/config/weixin/WeixinConfiguration.java:86`
+- `hospital-app/src/main/java/com/hospital/server/config/weixin/WeixinConfiguration.java:106`
 
 创建订单时，`createWithWepay` 根据 `WXAPPType` 在 `mpPayService` 与 `wxPayService` 之间选择：
 
@@ -125,10 +125,10 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:310`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:312`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:354`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:357`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:310`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:312`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:354`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:357`
 
 `paymentWxCheck` 与 `checkWxPayResult` 都通过 `wxPayService.queryOrder` 查询订单，没有根据原订单的 `WXAPPType`、用户来源或本地记录选择 `mpPayService`。
 
@@ -148,9 +148,9 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:195`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:199`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:210`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:195`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:199`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:210`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:37`
 
 微信支付回调解析后，代码只从 `attach` 中取 `payRecordId`、`serviceTypeTargetId`，然后调用 `paymentCallbackHandle`。虽然日志中记录了 `notifyResult.getOutTradeNo()`，但没有看到以下校验：
@@ -174,10 +174,10 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:551`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:553`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:555`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:631`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:551`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:553`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:555`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:631`
 
 发起退款时，`wxRefund` 会根据 `user.source` 选择 `mpPayService.refund` 或 `wxPayService.refund`。但退款回调 `refundWxCallback` 固定调用 `wxPayService.parseRefundNotifyResult(xmlResult)`。
 
@@ -193,10 +193,10 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:499`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:507`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:519`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:623`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:499`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:507`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:519`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:623`
 
 当前流程是先调用 `wxRefund`，当返回 `SUCCESS` 后再插入 `RefundRecord`。退款回调处理时又要求先通过 `pay_record_id` 查到退款记录。
 
@@ -214,7 +214,7 @@
 位置：
 
 - `hospital-common/src/main/resources/mapping/RefundRecordMapper.xml:57`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:623`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:623`
 
 `RefundRecordMapper.selectByPayId` 使用 `pay_record_id` 查询并 `LIMIT 1`，退款回调未按微信回调中的 `out_refund_no`、`refund_id` 或本地 `refund_trade_no` 精确匹配。
 
@@ -230,8 +230,8 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:231`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:239`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:231`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:239`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:37`
 
 `paymentCallbackHandle` 在服务层只跳过 `pay_state == 1` 或 `pay_state == 3`，没有按 `PayStatusEnum` 完整处理 `REFUND=4`、`FAIL=2`、`CANCEL=3` 等状态。最终 `updateToPaymentSucceed` 依靠 `WHERE pay_state=0` 阻止非初始化状态被改为成功。
@@ -248,10 +248,10 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:239`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:252`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:271`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:283`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:239`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:252`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:271`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:283`
 
 `paymentCallbackHandle` 是 `@Transactional` 方法。微信支付成功后，代码先更新本地 `t_pay_record`，随后在同一业务流程中调用门诊、住院、挂号等 HIS 同步方法，并继续更新业务表、发送消息。
 
@@ -271,8 +271,8 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/task/CloseTimeOutPayRecordTask.java:10`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:590`
+- `hospital-app/src/main/java/com/hospital/server/task/CloseTimeOutPayRecordTask.java:10`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:590`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml:108`
 
 `CloseTimeOutPayRecordTask` 当前没有 `@Scheduled` 方法调用 `autoCloseTimeoutPay`；`autoCloseTimeoutPay` 对应的 SQL 又会把超时未支付记录写成 `pay_state=3`。
@@ -288,8 +288,8 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:544`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:545`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:544`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:545`
 
 退款金额通过 `amount.multiply(BigDecimal.valueOf(100L)).intValue()` 转成分，没有显式校验金额最多两位小数，也没有指定舍入策略。
 
@@ -304,9 +304,9 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java:56`
-- `hospital-app/src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java:57`
-- `hospital-app/src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java:60`
+- `hospital-app/src/main/java/com/hospital/server/config/security/WebSecurityConfig.java:56`
+- `hospital-app/src/main/java/com/hospital/server/config/security/WebSecurityConfig.java:57`
+- `hospital-app/src/main/java/com/hospital/server/config/security/WebSecurityConfig.java:60`
 
 `/api/pay_record/payment_wx_callback` 与 `/api/pay_record/refund_wx_callback/**` 被 Spring Security 忽略。支付平台回调通常需要公网免登录访问，因此放行本身可以理解。
 
@@ -323,8 +323,8 @@
 
 位置：
 
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:166`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java:548`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:166`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java:548`
 - `hospital-app/src/main/resources/application-*.properties`
 
 支付通知地址和退款通知地址都由 `weixin.pay.callbackDomain` 拼接生成。审查中看到多个 profile 中该配置使用 `http` 方案。本文不摘录具体域名和配置值。
@@ -390,18 +390,18 @@
 
 ## 审查文件索引
 
-- `hospital-app/src/main/java/com/xinhis/hospital/config/weixin/WeixinConfiguration.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/controller/PayRecordController.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/RegisterRecordService.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/OutpatientRecordService.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/InpatientRecordService.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/TestCovid19Service.java`
-- `hospital-app/src/main/java/com/xinhis/hospital/task/CloseTimeOutPayRecordTask.java`
-- `hospital-common/src/main/java/com/xinhis/hospital/enums/PayStatusEnum.java`
-- `hospital-common/src/main/java/com/xinhis/hospital/enums/PayModelEnum.java`
-- `hospital-common/src/main/java/com/xinhis/hospital/model/PayRecord.java`
-- `hospital-common/src/main/java/com/xinhis/hospital/model/RefundRecord.java`
+- `hospital-app/src/main/java/com/hospital/server/config/weixin/WeixinConfiguration.java`
+- `hospital-app/src/main/java/com/hospital/server/config/security/WebSecurityConfig.java`
+- `hospital-app/src/main/java/com/hospital/server/controller/PayRecordController.java`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/RegisterRecordService.java`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/OutpatientRecordService.java`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/InpatientRecordService.java`
+- `hospital-app/src/main/java/com/hospital/server/service/weapp/TestCovid19Service.java`
+- `hospital-app/src/main/java/com/hospital/server/task/CloseTimeOutPayRecordTask.java`
+- `hospital-common/src/main/java/com/hospital/server/enums/PayStatusEnum.java`
+- `hospital-common/src/main/java/com/hospital/server/enums/PayModelEnum.java`
+- `hospital-common/src/main/java/com/hospital/server/model/PayRecord.java`
+- `hospital-common/src/main/java/com/hospital/server/model/RefundRecord.java`
 - `hospital-common/src/main/resources/mapping/PayRecordMapper.xml`
 - `hospital-common/src/main/resources/mapping/RefundRecordMapper.xml`

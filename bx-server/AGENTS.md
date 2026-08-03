@@ -3,7 +3,7 @@
 ## Project Shape
 
 - Maven multi-module Spring Boot 2.5.0 project targeting Java 8; root `pom.xml` modules are `hospital-common`, `hospital-admin`, `hospital-app`, and `hospital-his`.
-- Runnable services are `hospital-admin/src/main/java/com/xinhis/hospital/HospitalAdminApplication.java` and `hospital-app/src/main/java/com/xinhis/hospital/HospitalAppApplication.java`.
+- Runnable services are `hospital-admin/src/main/java/com/hospital/server/HospitalAdminApplication.java` and `hospital-app/src/main/java/com/hospital/server/HospitalAppApplication.java`.
 - `hospital-common` owns shared domain models, mapper interfaces, utilities, MyBatis/MyBatis-Plus config dependencies, Redis helpers, and XML mappers in `hospital-common/src/main/resources/mapping/*Mapper.xml`.
 - `hospital-his` owns HIS Feign clients and request/response DTO/VO contracts; Feign URLs come from `his.url` except special-case clients documented in the module.
 - Module-specific guidance exists in child `AGENTS.md` files. Read the nearest child file before editing under a module.
@@ -36,10 +36,10 @@
 ## Payment And HIS Risk Areas
 
 - For payment-related work, first review `docs/PAYMENT_LOGIC_REVIEW.md` and `docs/WECHAT_PAY_LOGIC_REVIEW.md`; keep `AGENTS.md` guidance short and link to those docs instead of duplicating findings.
-- Payment callbacks, refunds, cancel, and HIS sync are high-risk coordination paths in `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/PayRecordService.java` and `hospital-app/src/main/java/com/xinhis/hospital/service/weapp/HisSyncService.java`.
+- Payment callbacks, refunds, cancel, and HIS sync are high-risk coordination paths in `hospital-app/src/main/java/com/hospital/server/service/weapp/PayRecordService.java` and `hospital-app/src/main/java/com/hospital/server/service/weapp/HisSyncService.java`.
 - Payment callback routes are intentionally public in app security config; each endpoint must validate its own business identity, order, amount, status, and provider context.
-- `pay_state` semantics are fragile: check both `hospital-common/src/main/java/com/xinhis/hospital/enums/PayStatusEnum.java` and `hospital-common/src/main/resources/mapping/PayRecordMapper.xml` before changing payment state logic.
-- HIS calls should go through `hospital-his/src/main/java/com/xinhis/hospital/feign/WrapperHisRemoteService.java`, which encodes remote success/error semantics.
+- `pay_state` semantics are fragile: check both `hospital-common/src/main/java/com/hospital/server/enums/PayStatusEnum.java` and `hospital-common/src/main/resources/mapping/PayRecordMapper.xml` before changing payment state logic.
+- HIS calls should go through `hospital-his/src/main/java/com/hospital/server/feign/WrapperHisRemoteService.java`, which encodes remote success/error semantics.
 
 ## Hotspots
 

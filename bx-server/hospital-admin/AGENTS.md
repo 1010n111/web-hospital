@@ -3,13 +3,13 @@
 ## Module Role
 
 - `hospital-admin` is the runnable admin/back-office service.
-- Entry point: `src/main/java/com/xinhis/hospital/HospitalAdminApplication.java`.
+- Entry point: `src/main/java/com/hospital/server/HospitalAdminApplication.java`.
 - It enables scheduling, Feign clients, transaction management, AOP proxy exposure, and MyBatis-Plus pagination/meta handling.
 - Default runtime profile is selected from `src/main/resources/application.yml` as `admin`.
 
 ## Routes And Permissions
 
-- Business controllers usually live under `src/main/java/com/xinhis/hospital/controller` with `/t/...` routes and `@PreAuthorize("@ss.hasPermi(...)")` checks.
+- Business controllers usually live under `src/main/java/com/hospital/server/controller` with `/t/...` routes and `@PreAuthorize("@ss.hasPermi(...)")` checks.
 - System routes use `/system/...` permission naming conventions.
 - `SysLoginController` is special: login, user-info, and router endpoints are top-level relative routes rather than `/t/...` business routes.
 - `ScheduleController` is the representative complex controller for `/t/schedule` operations: save, batch-save, revoke, copy, stop, replace, and HIS doctor-plan sync.
@@ -17,7 +17,7 @@
 ## Security And Tokens
 
 - Security is stateless JWT-based, not session-based.
-- Main config: `src/main/java/com/xinhis/hospital/config/SecurityConfig.java`.
+- Main config: `src/main/java/com/hospital/server/config/SecurityConfig.java`.
 - JWT authentication is populated by `filter/JwtAuthenticationTokenFilter.java` into `SecurityContextHolder`.
 - Token settings bind through `config/properties/TokenProperties.java`; do not copy configured secrets or expiry values into docs/logs.
 - `interceptor/TokenInterceptor.java` exists but is not the active auth path and returns `false` from `preHandle`; do not wire it in casually.

@@ -39,7 +39,7 @@ The source payment fields should mirror `PayRecord` / `PayRecordMapper.xml` rath
 
 Add a new scheduled task under:
 
-`hospital-app/src/main/java/com/xinhis/hospital/task`
+`hospital-app/src/main/java/com/hospital/server/task`
 
 Use the existing task style:
 

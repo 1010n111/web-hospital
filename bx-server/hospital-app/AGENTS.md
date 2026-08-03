@@ -3,13 +3,13 @@
 ## Module Role
 
 - `hospital-app` is the runnable public/app service for patient-facing flows.
-- Entry point: `src/main/java/com/xinhis/hospital/HospitalAppApplication.java`.
+- Entry point: `src/main/java/com/hospital/server/HospitalAppApplication.java`.
 - It enables scheduling, Feign clients, and MyBatis-Plus pagination.
 - This module owns public auth flows, payment callbacks, HIS ingress callbacks, WeChat/Alipay integration, scheduled sync, and image access rules.
 
 ## Security And Public Routes
 
-- Main config: `src/main/java/com/xinhis/hospital/config/security/WebSecurityConfig.java`.
+- Main config: `src/main/java/com/hospital/server/config/security/WebSecurityConfig.java`.
 - Spring Security login/logout endpoints are `/api/user/sign_in` and `/api/user/sign_out`.
 - JWT authentication is restored from the `Authorization` header by `config/security/JwtAuthenticationTokenFilter.java`.
 - Some routes are intentionally ignored/allowed for payment callbacks, HIS callbacks, public queries, docs, and home flows. Do not assume controller routes are protected by Spring Security.

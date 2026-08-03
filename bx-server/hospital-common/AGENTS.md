@@ -8,20 +8,20 @@
 
 ## Mapper And Model Coupling
 
-- Mapper interfaces live in `src/main/java/com/xinhis/hospital/mapper`; XML lives in `src/main/resources/mapping`.
+- Mapper interfaces live in `src/main/java/com/hospital/server/mapper`; XML lives in `src/main/resources/mapping`.
 - Keep mapper method names and XML statement ids in lockstep. XML `namespace` must match the mapper interface FQCN.
-- Models live in `src/main/java/com/xinhis/hospital/model` and commonly mix persistence columns with transient join/display fields.
+- Models live in `src/main/java/com/hospital/server/model` and commonly mix persistence columns with transient join/display fields.
 - For join-only or computed model fields, use `@TableField(exist = false)` and map aliases explicitly in XML.
 - Check both Java annotations and XML `resultMap` entries when adding, renaming, or removing a column.
 - `DoctorMapper.xml` and `SysUserMapper.xml` are representative examples for join-heavy result maps and nested associations.
 
 ## Config And Utilities
 
-- Shared config under `src/main/java/com/xinhis/hospital/config` is consumed by service modules; avoid service-specific assumptions here.
+- Shared config under `src/main/java/com/hospital/server/config` is consumed by service modules; avoid service-specific assumptions here.
 - `FileConfig` is static state backed by `@ConfigurationProperties(prefix = "file")`; edits affect upload paths, image serving, and file helpers globally.
 - `ResourcesConfig` and `ImageInterceptorConfig` define shared `/image/**` behavior; preserve path matching and interceptor ordering unless intentionally changing image access.
 - `RedisConfig` sets serialization rules used by `RedisCache` and cache-backed helpers such as `DictUtils`.
-- Utilities under `src/main/java/com/xinhis/hospital/utils` are shared infrastructure. Avoid signature changes unless all call sites are updated.
+- Utilities under `src/main/java/com/hospital/server/utils` are shared infrastructure. Avoid signature changes unless all call sites are updated.
 - `ExcelUtil` is a high-risk shared utility: annotation semantics, reflection setters, type conversion, sheet splitting, and workbook lifecycle affect imports/exports across modules.
 
 ## Dependency Caveat
