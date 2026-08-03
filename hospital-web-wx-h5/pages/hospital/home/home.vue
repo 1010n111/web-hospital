@@ -46,7 +46,7 @@
 				<u-icon color="#09B2E3" name="list" :size="50"></u-icon>
 				<view class="fun-item-new-label">挂号记录</view>
 			</view>
-			<!-- 汝州妇幼保健院有问卷调查和体检报告，没有住院清单 -->
+			<!-- 示例医院有问卷调查和体检报告，没有住院清单 -->
 			<view v-if="setting.hospitalFlag == 1 && setting.homeTopMenus.questionPaper" class="fun-item-new"
 				@click="gotoPage('/pages/hospital_sub1/questionPaperList/questionPaperList')">
 				<u-icon color="#ED4142" name="order" :size="50"></u-icon>
