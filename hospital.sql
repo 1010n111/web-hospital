@@ -1,6 +1,5 @@
 -- Hospital database dump
--- Source: localhost
--- Generated: sanitized
+-- Generated: sanitized for open source
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -267,7 +266,7 @@ CREATE TABLE `sys_config`  (
 -- Records of sys_config
 -- ----------------------------
 INSERT INTO `sys_config` VALUES (1, '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', 'admin', '2021-05-29 17:21:52', '', NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
-INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 'admin', '2021-05-29 17:21:52', '', NULL, '初始化密码 123456');
+INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', 'YOUR_INIT_PASSWORD', 'Y', 'admin', '2021-05-29 17:21:52', '', NULL, '初始化密码');
 INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', 'admin', '2021-05-29 17:21:52', '', NULL, '深色主题theme-dark，浅色主题theme-light');
 
 -- ----------------------------
