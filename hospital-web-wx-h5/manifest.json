@@ -1,6 +1,6 @@
 {
     "name" : "hospital-uniapp",
-    "appid" : "__UNI__7768B05",
+    "appid" : "__UNI__YOUR_APP_ID",
     "description" : "多平台快速开发的UI框架",
     "versionName" : "1.8.4",
     "versionCode" : "100",
@@ -94,7 +94,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wx771fdc817880c57e",
+        "appid" : "YOUR_WECHAT_APP_ID",
         "setting" : {
             "urlCheck" : false,
             "es6" : false,
@@ -109,7 +109,7 @@
     "mp-alipay" : {
         "usingComponents" : true,
         "component2" : true,
-        "appid" : "2021004124670105"
+        "appid" : "YOUR_ALIPAY_APP_ID"
     },
     "mp-qq" : {
         "optimization" : {
