@@ -3,6 +3,7 @@ const path = 'hospital.sql';
 const lines = fs.readFileSync(path, 'utf8').split('\n');
 const out = [];
 let replacedDoctors = 0;
+let replacedDepts = 0;
 for (const line of lines) {
   if (line.startsWith('INSERT INTO `t_doctor` VALUES')) {
     const parts = line.split(',');
@@ -23,12 +24,13 @@ for (const line of lines) {
     continue;
   }
   if (line.startsWith('INSERT INTO `t_department` VALUES')) {
-    // Replace long HTML description with placeholder
-    const replaced = line.replace(/('', '', '')(<p[\s\S]*?<\/p>)(', 0, 0, 0, 0)/, "$1'示例科室介绍'$3");
+    // Replace everything between '', '', '', '...' and ', 0, 0, 0, 0 with '示例科室介绍'
+    const replaced = line.replace(/( '', '', '', ')([\s\S]*?)(', 0, 0, 0, 0)/, "$1示例科室介绍$3");
     out.push(replaced);
+    if (replaced !== line) replacedDepts++;
     continue;
   }
   out.push(line);
 }
 fs.writeFileSync(path, out.join('\n'), 'utf8');
-console.log('Replaced doctors:', replacedDoctors);
+console.log('Replaced doctors:', replacedDoctors, 'depts:', replacedDepts);
