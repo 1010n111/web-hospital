@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 /**
  * 云胶片远程接口客户端，返回值为云胶片服务原始 JSON 字符串。
  */
-@FeignClient(name = "CloudFileRemoteService", url = "http://123.7.77.129:9006/api/Values")
+@FeignClient(name = "CloudFileRemoteService", url = "${cloud.file.service.url}")
 public interface CloudFileRemoteService {
     /** 根据 HIS 患者标识查询云胶片检查记录。 */
     @GetMapping({"/GetByHisId"})

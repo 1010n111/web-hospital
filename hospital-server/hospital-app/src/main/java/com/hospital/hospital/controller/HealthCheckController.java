@@ -58,7 +58,7 @@ public class HealthCheckController {
     public Object redirectViewNa(RequestHelper request) {
         Integer studyInsUID = request.getInteger("studyInsUID", null);
         log.info("请求/api/health/redirectViewNa，studyInsUID:{}", studyInsUID);
-        String url = "http://123.7.77.129:9001/Home/ViewNav?Id=" + studyInsUID;
+        String url = "http://YOUR_CLOUD_HOST:9001/Home/ViewNav?Id=" + studyInsUID;
         return ResponseHelper.succeed().data(url);
     }
 }

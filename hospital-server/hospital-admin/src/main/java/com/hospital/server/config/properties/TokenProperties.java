@@ -61,7 +61,7 @@ public class TokenProperties {
     }
 
     public String toString() {
-        return "TokenProperties(header=" + getHeader() + ", secret=" + getSecret() + ", expireTime=" + getExpireTime() + ")";
+        return "TokenProperties(header=" + getHeader() + ", secret=masked, expireTime=" + getExpireTime() + ")";
     }
 
     public String getHeader() {

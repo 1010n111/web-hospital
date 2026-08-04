@@ -106,7 +106,7 @@ public class SmsConfiguration {
     }
 
     public String toString() {
-        return "SmsConfiguration(secretId=" + getSecretId() + ", secretKey=" + getSecretKey() + ", sdkAppId=" + getSdkAppId() + ", signName=" + getSignName() + ", templateId=" + getTemplateId() + ")";
+        return "SmsConfiguration(secretId=masked, secretKey=masked, sdkAppId=" + getSdkAppId() + ", signName=" + getSignName() + ", templateId=" + getTemplateId() + ")";
     }
 
     public String getSecretId() {

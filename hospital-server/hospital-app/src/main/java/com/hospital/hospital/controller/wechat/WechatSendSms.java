@@ -72,14 +72,7 @@ public class WechatSendSms {
         if (staticSmsConfig != null) {
             return staticSmsConfig;
         }
-        log.warn("短信配置未通过Spring注入，使用默认配置");
-        SmsConfiguration defaultConfig = new SmsConfiguration();
-        defaultConfig.setSecretId("AKIDJtjy870kJjz62mLjz74pPtHVYgzENPXf");
-        defaultConfig.setSecretKey("3BFE7wcAauALSTPDujQ4cBdx784sX7a8");
-        defaultConfig.setSdkAppId("1401027099");
-        defaultConfig.setSignName("银川丽人妇产医院");
-        defaultConfig.setTemplateId("2503442");
-        return defaultConfig;
+        throw new IllegalStateException("短信配置未通过Spring注入，请在配置文件中配置短信相关参数");
     }
 
     /**
