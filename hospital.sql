@@ -736,7 +736,7 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 100, 'admin', '管理员', '00', 'placeholder@example.com', 'placeholder', '1', '', '$2a$10$A/uH6didvi7UUsa8ga2B.uK23YJJLzWGdd6icBuaTbgJj7cbc7d2m', '0', '0', '127.0.0.1', '2026-06-29 08:48:12', 'admin', '2021-05-29 17:21:51', 'admin', '2026-06-29 08:48:12', '管理员');
+INSERT INTO `sys_user` VALUES (1, 100, 'admin', '管理员', '00', 'placeholder@example.com', 'placeholder', '1', '', 'YOUR_PASSWORD_HASH', '0', '0', '0.0.0.0', '2026-06-29 08:48:12', 'admin', '2021-05-29 17:21:51', 'admin', '2026-06-29 08:48:12', '管理员');
 
 -- ----------------------------
 -- Table structure for sys_user_post
