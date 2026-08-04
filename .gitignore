@@ -36,3 +36,4 @@ reasonix.toml
 # Logs
 *.log
 *.tmp
+sanitize_sql.js
