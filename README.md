@@ -5,7 +5,6 @@ A hospital management system with admin backend and patient-facing H5/WeChat min
 ## Project Structure
 
 ```
-F:\web-hospital\
 ├── hospital-server/          # Backend (Spring Boot + MyBatis-Plus)
 │   ├── hospital-admin/       # Management backend service
 │   ├── hospital-app/         # Patient app API service
